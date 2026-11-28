@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 31 semaines, « Infos » regroupe courses, profil, allures et contenu des séances. */
+/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 31 semaines, « Infos » regroupe courses, profil, allures, contenu des séances et synchronisation. */
 :root{
   --bg:#f3f5f2; --surface:#ffffff; --ink:#1b2420; --muted:#5d6b64; --line:#d8ded9;
   --pine:#2f6b4f; --pine-soft:#e2eee7; --light:#e9edf3; --light-ink:#45607f;
@@ -39,8 +39,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.05}
 p{margin:0}
-button{font:inherit;color:inherit}
-button:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+a{color:var(--pine)}
+button,input{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+input{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:7px 9px}
+input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .view{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 calc(var(--nav-h) + 28px + env(safe-area-inset-bottom,0px))}
 #v-info{max-width:900px}
@@ -49,6 +53,10 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline
 .chip.A,.chip.Rc{background:var(--light);color:var(--light-ink)}
 .chip.R{background:var(--race);color:var(--surface)}
 .chip.T{background:var(--taper-soft);color:var(--taper)}
+.btn{font-weight:600;font-size:.85rem;color:var(--pine);background:transparent;border:1px solid var(--pine);border-radius:5px;padding:7px 12px;cursor:pointer}
+.btn.solid{background:var(--pine);color:var(--surface)}
+.btn:disabled{opacity:.4;cursor:default}
+.link-btn{font-weight:600;font-size:.8rem;color:var(--pine);background:none;border:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:4px}
 
 /* Semaine */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line);display:grid;gap:6px}
@@ -59,7 +67,6 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline
 .wk-title h1{font-size:2rem}
 .wk-dates{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
 .top-meta{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center;font-size:.8rem;color:var(--muted)}
-.link-btn{font-weight:600;font-size:.8rem;color:var(--pine);background:none;border:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:4px}
 .banner{margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--pine-soft);color:var(--pine);font-size:.88rem}
 .days{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .day{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 10px 12px 12px;transition:background .12s}
@@ -73,14 +80,20 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline
 .d-date b{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.04em;line-height:1.1}
 .d-date span{font-family:var(--f-mono);font-size:.66rem;color:var(--muted)}
 .today .d-date b{color:var(--pine)}
-.d-body{display:grid;gap:2px;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer}
-.rest .d-body{cursor:default}
+.d-main{display:grid;min-width:0}
+.d-head{display:grid;gap:2px;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.d-head:disabled{cursor:default}
 .d-kind{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .d-what{font-weight:600;font-size:1.02rem;overflow-wrap:anywhere}
 .race .d-what{font-family:var(--f-display);font-size:1.5rem;color:var(--race);line-height:1.1}
 .rest .d-what{font-weight:400;color:var(--muted);font-size:.92rem}
 .from{font-family:var(--f-mono);font-size:.66rem;color:var(--pine)}
-.d-more{margin:6px 0 0;padding-left:18px;font-size:.88rem;color:var(--muted);display:grid;gap:3px}
+.was{font-family:var(--f-mono);font-size:.66rem;color:var(--taper)}
+.d-more{margin:8px 0 0;padding-left:18px;font-size:.88rem;color:var(--muted);display:grid;gap:3px}
+.edit{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.edit label{font-size:.8rem;color:var(--muted)}
+.edit-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.edit input{width:88px}
 .today-tag{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
 .swap{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--pine);font-size:1.05rem;cursor:pointer}
 .swap[aria-pressed="true"]{background:var(--pine);color:var(--surface);border-color:var(--pine)}
@@ -143,10 +156,13 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline
 details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
 summary{cursor:pointer;font-weight:600}
 details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9rem}
-.settings{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.settings p{font-size:.88rem;color:var(--muted);flex:1 1 240px}
-.btn{font-weight:600;font-size:.85rem;color:var(--pine);background:transparent;border:1px solid var(--pine);border-radius:5px;padding:7px 12px;cursor:pointer}
-.btn:disabled{opacity:.4;cursor:default}
+.box{display:grid;gap:10px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.box .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.steps{margin:0;padding-left:20px;display:grid;gap:4px}
+#sync-token{flex:1 1 200px;min-width:0}
+.status{font-size:.88rem}
+.status.ok{color:var(--pine)}
+.status.err{color:var(--race)}
 
 /* Barre d'onglets */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
@@ -170,7 +186,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
   <p class="banner" id="wk-banner" hidden></p>
   <ol class="days" id="days"></ol>
   <p class="note-box" id="wk-note" hidden></p>
-  <p class="hint">Touche une séance pour voir son contenu. Pour échanger deux séances de la semaine, touche ⇄ sur l'une puis sur l'autre (ou glisse-la sur ordinateur). Balaye vers la gauche ou la droite pour changer de semaine.</p>
+  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Pour échanger deux séances de la semaine, touche ⇄ sur l'une puis sur l'autre (ou glisse-la sur ordinateur). Balaye vers la gauche ou la droite pour changer de semaine.</p>
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
@@ -190,7 +206,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
   </div>
 
   <div class="sec"><h2>Profil de la saison</h2>
-    <p class="txt">Durée de la sortie longue chaque semaine. Touche une barre pour ouvrir la semaine.</p>
+    <p class="txt">Durée de la sortie longue chaque semaine, avec tes modifications. Touche une barre pour ouvrir la semaine.</p>
     <div class="legend">
       <span><i class="sw" style="background:var(--pine)"></i>Charge</span>
       <span><i class="sw" style="background:var(--light-ink);opacity:.55"></i>Allégée / récup</span>
@@ -204,7 +220,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
     <div class="tdays">
       <div class="tday"><b>LUN</b><span>Vélo 1 h + renfo 30'</span></div>
       <div class="tday key"><b>MAR</b><span>Qualité : côtes ou fractionné</span></div>
-      <div class="tday key"><b>MER</b><span>Footing 1 h</span></div>
+      <div class="tday key"><b>MER</b><span>EF 1 h</span></div>
       <div class="tday key"><b>JEU</b><span>EF, de 1 h 15 à 1 h 45</span></div>
       <div class="tday off"><b>VEN</b><span>Repos</span></div>
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
@@ -214,17 +230,40 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
   </div>
 
   <div class="sec"><h2>Allures</h2>
-    <p class="txt">EF et footing : 65–75 % FCmax, aisance respiratoire totale. Allure semi : 85–88 % FCmax. Allure 10 km : 88–92 % FCmax. Allure 74 km : environ 70 % FCmax.</p>
+    <p class="txt">EF : 65–75 % FCmax, aisance respiratoire totale. Allure semi : 85–88 % FCmax. Allure 10 km : 88–92 % FCmax. Allure 74 km : environ 70 % FCmax.</p>
   </div>
 
   <div class="sec"><h2>Contenu des séances</h2><div class="lib" id="lib"></div></div>
 
   <div class="sec"><h2>Conseils</h2>
-    <p class="txt">En cas de fatigue anormale ou de douleur, transforme la séance qualité en footing et raccourcis la sortie longue. Une semaine ratée ne se rattrape pas : on reprend le plan là où il en est. Le 35 et le 50 km sont à caler sur de vraies épreuves ; un écart d'une semaine se gère en décalant le cycle concerné.</p>
+    <p class="txt">En cas de fatigue anormale ou de douleur, passe la séance qualité en EF et raccourcis la sortie longue. Une semaine ratée ne se rattrape pas : on reprend le plan là où il en est. Le 35 et le 50 km sont à caler sur de vraies épreuves ; un écart d'une semaine se gère en décalant le cycle concerné.</p>
   </div>
 
-  <div class="sec"><h2>Séances échangées</h2>
-    <div class="settings"><p id="count">Aucune séance échangée.</p><button type="button" class="btn" id="reset" disabled>Rétablir le plan d'origine</button></div>
+  <div class="sec"><h2>Synchronisation</h2>
+    <div class="box">
+      <div id="sync-off">
+        <p class="txt">Pour retrouver tes modifications sur tous tes appareils, l'app les enregistre dans un Gist secret de ton compte GitHub. Il faut un jeton d'accès limité aux Gists, à coller une fois par appareil.</p>
+        <ol class="txt steps">
+          <li>Ouvre <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=pwa-sync" target="_blank" rel="noopener">la création de jeton sur GitHub</a> : la case « gist » est déjà cochée.</li>
+          <li>Choisis une durée de validité, puis « Generate token ».</li>
+          <li>Copie le jeton et colle-le ci-dessous.</li>
+        </ol>
+        <form id="sync-form" class="edit-row" style="margin-top:10px">
+          <label for="sync-token" class="sr">Jeton GitHub</label>
+          <input id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" required>
+          <button type="submit" class="btn solid">Connecter</button>
+        </form>
+      </div>
+      <div id="sync-on" class="row" hidden>
+        <button type="button" class="btn" id="sync-now">Synchroniser maintenant</button>
+        <button type="button" class="link-btn" id="sync-out">Déconnecter cet appareil</button>
+      </div>
+      <p class="status" id="sync-status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>Tes modifications</h2>
+    <div class="box row"><p class="txt" id="count" style="flex:1 1 240px">Aucune modification.</p><button type="button" class="btn" id="reset" disabled>Revenir au plan d'origine</button></div>
   </div>
 </section>
 
@@ -252,16 +291,16 @@ const W=[
  {t:"C",ef:80,q:"Côtes 8×500 m",r:195},
  {t:"C",ef:80,q:"6×1 000 m allure 10 km, r. 1'30",r:210,n:"Dernière sortie longue avant le 35 km"},
  {t:"A",ef:60,q:"Côtes souples 5×500 m",r:90},
- {t:"R",race:"35 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"Footing 45'",thu:"EF 45'",n:"Course de préparation : tester allure et ravito"},
- {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"Footing 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 35 km"},
+ {t:"R",race:"35 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",n:"Course de préparation : tester allure et ravito"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 35 km"},
  {t:"C",ef:85,q:"Côtes 9×500 m",r:180},
  {t:"C",ef:85,q:"4×2 000 m entre allure semi et 10 km, r. 2'",r:210},
  {t:"C",ef:85,q:"Côtes 10×500 m",r:240},
  {t:"A",ef:60,q:"Fartlek 10×1' vif / 1' trot",r:90},
  {t:"C",ef:90,q:"3×3 000 m allure semi, r. 2'30",r:255,n:"Dernière sortie longue avant le 50 km"},
  {t:"C",ef:80,q:"Côtes 8×500 m",r:150,n:"Mini-affûtage : volume réduit"},
- {t:"R",race:"50 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"Footing 45'",thu:"EF 45'",n:"Répétition du 74 km : allure, ravito, matériel"},
- {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"Footing 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 50 km"},
+ {t:"R",race:"50 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",n:"Répétition du 74 km : allure, ravito, matériel"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 50 km"},
  {t:"C",ef:95,q:"Côtes 10×500 m",r:180,n:"Reprise"},
  {t:"C",ef:95,q:"2×5 000 m allure semi, r. 3'",r:240},
  {t:"C",ef:95,q:"Côtes 12×500 m",r:270},
@@ -274,15 +313,16 @@ const W=[
  {t:"C",ef:105,q:"2×5 000 m allure semi, r. 3'",r:240,n:"Dernière sortie longue"},
  {t:"T",ef:75,q:"Côtes 8×500 m",r:150,n:"Volume −30 %"},
  {t:"T",ef:60,q:"4×1 000 m allure 10 km, r. 1'30",r:90,n:"Volume −50 %"},
- {t:"R",race:"74 km",final:true,mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"Footing 30'",thu:"15' décrassage + 4 lignes droites",n:"Course le vendredi. Samedi et dimanche : repos"}
+ {t:"R",race:"74 km",final:true,mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"EF 30'",thu:"15' décrassage + 4 lignes droites",n:"Course le vendredi. Samedi et dimanche : repos"}
 ];
 const LBL={C:"Charge",A:"Allégée",R:"Course",Rc:"Récup",T:"Affûtage"};
 const START=new Date(2026,10,30);
 const DAY=864e5;
-const fmtH=m=>{const h=Math.floor(m/60),mm=m%60;return h+" h"+(mm?" "+String(mm).padStart(2,"0"):"")};
+const fmtH=m=>{const h=Math.floor(m/60),mm=m%60;return h?h+" h"+(mm?" "+String(mm).padStart(2,"0"):""):mm+" min"};
 const fmtD=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
 const monday=i=>new Date(START.getTime()+i*7*DAY);
 const raceDate=i=>W[i].final?new Date(2027,6,2):new Date(monday(i).getTime()+5*DAY);
+const minsOf=t=>{const h=/(\d+) h(?: (\d+))?/.exec(t);if(h)return +h[1]*60+(+h[2]||0);const m=/(\d+)'/.exec(t);return m?+m[1]:null};
 const $=id=>document.getElementById(id);
 
 // Contenu des séances, affiché en dépliant une journée et dans l'onglet Infos
@@ -291,12 +331,13 @@ const D={
  hills:["Échauffement 20' en EF + 4 gammes (montées de genoux, talons-fesses, foulées bondissantes).","Côte de 500 m à 8 % : montée à allure 10 km (≈ 2'30–3'), buste droit, petits pas.","Descente en trottinant = récupération. Retour au calme 10'.","Avec 500 m D+ sur le 74 km, les côtes servent surtout à la force et à l'économie de course."],
  intervals:["Échauffement 20' + 3 accélérations progressives.","Blocs sur terrain plat et roulant : allure semi ≈ 85–88 % FCmax, allure 10 km ≈ 88–92 % FCmax.","Récupération en trot entre les blocs (1'30 à 3'). Retour au calme 10'."],
  fartlek:["Échauffement 15' en EF.","Alterner 1' vif (allure 10 km) et 1' de trot.","Retour au calme 10'."],
- activation:["Footing en EF avec quelques blocs courts à allure semi, récupération 1'30 en trot.","Objectif : garder du rythme en restant frais."],
- footing:["Footing en aisance, sans regarder la montre.","Le lendemain de la qualité : il sert à récupérer, pas à travailler."],
- ef:["Allure 65–75 % FCmax, aisance respiratoire totale : tu peux parler.","Terrain plat ou vallonné."],
+ activation:["EF avec quelques blocs courts à allure semi, récupération 1'30 en trot.","Objectif : garder du rythme en restant frais."],
+ shake:["15' très souple, puis 4 lignes droites de 80 m pour garder les jambes vives."],
+ ef:["Allure 65–75 % FCmax, aisance respiratoire totale : tu peux parler.","Le mercredi, lendemain de la qualité, elle sert à récupérer.","Terrain plat ou vallonné, sans regarder la montre."],
  long:["Course continue en EF, marche seulement dans les côtes raides.","Dès 3 h : boire et manger toutes les 30–40' (≈ 60 g de glucides/h).","À partir de 4 h 30 : sac, chaussures et tenue de course. En phase spécifique, dernière heure à allure 74 km."],
- light:["Semaine allégée : sortie souple, 1 h 30 au maximum."],
+ light:["Semaine allégée : sortie souple, 1 h 30 au maximum.","Course continue en EF, marche seulement dans les côtes raides."],
  recup:["Sortie très souple, marche autorisée. Écoute tes jambes."],
+ rest:["Repos complet. Tu peux le remplacer par une EF courte si tu te sens bien."],
  race:["Partir prudemment, à l'allure prévue.","Boire et manger toutes les 30–40', dès le début.","Rien de nouveau le jour J : chaussures, tenue et ravito déjà testés."]
 };
 
@@ -305,39 +346,49 @@ function cells(w){
   return {
     mon:w.mon??(easy?"Vélo 45' + mobilité / gainage 20'":"Vélo 1 h + renfo 30'"),
     tue:w.tue??w.q,
-    wed:w.wed??(easy?"Footing 45'":"Footing 1 h"),
+    wed:w.wed??(easy?"EF 45'":"EF 1 h"),
     thu:w.thu??("EF "+fmtH(w.ef)),
     sat:w.sat
   };
 }
 const REST={kind:"Repos",what:"Repos",rest:true,fixed:true};
 const raceInfo=w=>({kind:"Course",what:w.race,race:true,fixed:true,detail:D.race});
+// Séance prévue au plan. long / ef = durée en minutes quand elle est modifiable telle quelle.
 function slotInfo(w,src){
   const c=cells(w);
   if(src==="sat"){
     if(w.t==="R")return w.final?{...REST,what:"Repos, lendemain de course"}:raceInfo(w);
     if(c.sat)return {kind:"Sortie de récupération",what:c.sat,detail:D.recup};
-    return {kind:"Sortie longue",what:fmtH(w.r),detail:w.t==="A"?D.light.concat(D.long.slice(0,1)):D.long};
+    return {kind:"Sortie longue",what:fmtH(w.r),detail:w.t==="A"?D.light:D.long,long:w.r};
   }
   const what=c[src];
-  if(what==="Repos")return {kind:"Repos",what:"Repos",rest:true};
+  if(what==="Repos")return {kind:"Repos",what,rest:true,detail:D.rest};
+  if(/^EF/.test(what)){const m=minsOf(what);return {kind:"Endurance fondamentale",what:fmtH(m),detail:D.ef,ef:m}}
   if(src==="mon")return {kind:"Vélo + renfo",what,detail:D.bike};
-  if(src==="wed")return {kind:"Footing",what,detail:D.footing};
-  if(src==="thu")return {kind:w.ef?"Endurance fondamentale":"Footing",what:w.ef?fmtH(w.ef):what,detail:D.ef};
+  if(/décrassage/.test(what))return {kind:"Décrassage",what,detail:D.shake};
   if(/Côtes/.test(what))return {kind:"Qualité · côtes",what,detail:D.hills};
   if(/Fartlek/.test(what))return {kind:"Qualité · fartlek",what,detail:D.fartlek};
   if(/dont/.test(what))return {kind:"Activation",what,detail:D.activation};
   return {kind:"Qualité · fractionné",what,detail:D.intervals};
 }
 
-// Échanges de séances : ordre des 5 jours de séance par semaine
+// Modifications de l'utilisateur : ordre des jours (échanges) et durées (EF ou sortie longue), par semaine
 const DAYS=["mon","tue","wed","thu","sat"],DLBL={mon:"lun.",tue:"mar.",wed:"mer.",thu:"jeu.",sat:"sam."};
 const WEEK=[["LUN",0],["MAR",1],["MER",2],["JEU",3],["VEN",null],["SAM",4],["DIM",null]];
-const KEY="prepa74-ordre-v1";
-let order={};
-try{order=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){order={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(order))}catch(e){}};
+const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1"};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let order=load(K.order,{}),mods=load(K.mods,{}),updatedAt=+load(K.at,0);
+function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
 const ord=i=>order[i]||DAYS;
+function effSlot(w,i,src){
+  const b=slotInfo(w,src),m=mods[i]?.[src];
+  if(b.fixed||m==null)return b;
+  if(b.long!=null)return {...b,what:fmtH(m),long:m,was:"prévu "+fmtH(b.long)};
+  return {kind:"Endurance fondamentale",what:fmtH(m),detail:D.ef,ef:m,was:"prévu : "+(b.ef!=null?"EF "+fmtH(b.ef):b.what)};
+}
+function commit(){
+  updatedAt=Date.now();store();renderCount();renderPlan();drawChart();sync.schedule();
+}
 
 const today=new Date();today.setHours(0,0,0,0);
 const cur=Math.floor((today-START)/(7*DAY));
@@ -345,6 +396,16 @@ const home=Math.min(Math.max(cur,0),W.length-1);
 let vw=home,picked=null,drag=null;
 const open=new Set();
 const phaseOf=i=>PHASES.find(p=>i+1>=p.from&&i+1<=p.to);
+
+function editor(id,s){
+  const isLong=s.long!=null,isEf=s.ef!=null;
+  const val=isLong?s.long:isEf?s.ef:60;
+  const label=isLong?"Durée de la sortie longue":isEf?"Durée de l'EF":"Remplacer par une EF de";
+  return `<form class="edit"><label for="m-${id}">${label} (minutes)</label><div class="edit-row">
+    <input id="m-${id}" name="min" type="number" inputmode="numeric" min="10" max="600" step="5" value="${val}" required>
+    <button type="submit" class="btn solid">${isLong||isEf?"Enregistrer":"Passer en EF"}</button>
+    ${s.was?'<button type="button" class="link-btn" data-undo>Revenir à la séance prévue</button>':""}</div></form>`;
+}
 
 function renderWeek(){
   const i=vw,w=W[i],m=monday(i);
@@ -362,21 +423,24 @@ function renderWeek(){
   const o=ord(i);
   $("days").innerHTML=WEEK.map(([lbl,pos],k)=>{
     const date=new Date(m.getTime()+k*DAY);
-    let info,src=null;
-    if(pos===null)info=w.final&&k===4?raceInfo(w):REST;
-    else{src=o[pos];info=slotInfo(w,src)}
+    let s,src=null;
+    if(pos===null)s=w.final&&k===4?raceInfo(w):REST;
+    else{src=o[pos];s=effSlot(w,i,src)}
     const moved=pos!==null&&src!==DAYS[pos];
     const isToday=date.getTime()===today.getTime();
-    const id=i+":"+k,isOpen=open.has(id)&&info.detail;
-    const cls=["day",info.rest?"rest":"",info.race?"race":"",isToday?"today":"",picked===pos&&pos!==null?"picked":"",picked!==null&&pos!==null&&!info.fixed&&picked!==pos?"target":""].filter(Boolean).join(" ");
-    const canMove=pos!==null&&!info.fixed;
+    const id=i+"-"+k,isOpen=open.has(id)&&s.detail;
+    const canMove=pos!==null&&!s.fixed;
+    const cls=["day",s.rest?"rest":"",s.race?"race":"",isToday?"today":"",picked!==null&&picked===pos?"picked":"",picked!==null&&canMove&&picked!==pos?"target":""].filter(Boolean).join(" ");
     return `<li class="${cls}" data-p="${pos??""}" data-k="${k}"${canMove?' draggable="true"':""}>
       <div class="d-date"><b>${lbl}</b><span>${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}</div>
-      <button type="button" class="d-body"${info.detail?` aria-expanded="${!!isOpen}"`:" disabled"}>
-        <span class="d-kind">${info.kind}</span><span class="d-what">${info.what}</span>
-        ${moved?`<span class="from">↔ prévu ${DLBL[src]}</span>`:""}
-        ${isOpen?`<ul class="d-more">${info.detail.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
-      </button>
+      <div class="d-main">
+        <button type="button" class="d-head"${s.detail?` aria-expanded="${!!isOpen}"`:" disabled"}>
+          <span class="d-kind">${s.kind}</span><span class="d-what">${s.what}</span>
+          ${s.was?`<span class="was">✎ ${s.was}</span>`:""}
+          ${moved?`<span class="from">↔ prévu ${DLBL[src]}</span>`:""}
+        </button>
+        ${isOpen?`<ul class="d-more">${s.detail.map(x=>`<li>${x}</li>`).join("")}</ul>${canMove?editor(id,s):""}`:""}
+      </div>
       ${canMove?`<button type="button" class="swap" aria-label="Échanger la séance du ${lbl.toLowerCase()}" aria-pressed="${picked===pos}">⇄</button>`:"<span></span>"}
     </li>`;
   }).join("");
@@ -389,7 +453,9 @@ function renderPlan(){
     let rows="";
     for(let n=p.from;n<=p.to;n++){
       const i=n-1,w=W[i],m=monday(i);
-      const main=w.t==="R"?w.race+(w.final?" · ven. 2 juil.":" · sam. "+fmtD(raceDate(i))):(w.sat||"Sortie "+fmtH(w.r))+" · "+cells(w).tue;
+      let main;
+      if(w.t==="R")main=w.race+(w.final?" · ven. 2 juil.":" · sam. "+fmtD(raceDate(i)));
+      else{const sat=effSlot(w,i,"sat"),tue=effSlot(w,i,"tue");main=(sat.long!=null?"Sortie "+sat.what:sat.what)+" · "+(tue.ef!=null?"EF "+tue.what:tue.what)}
       rows+=`<button type="button" class="pw ${w.t}${i===cur?" now":""}" data-i="${i}"><span class="pw-n">S${n}</span><span class="pw-main">${main}</span><span class="pw-d">${fmtD(m)} → ${fmtD(new Date(m.getTime()+6*DAY))}</span><span class="chip ${w.t}">${LBL[w.t]}</span></button>`;
     }
     return `<div class="phase"><span class="eyebrow">Semaines ${p.from}–${p.to} · ${p.sub}</span><h2>${p.name}</h2><p>${p.txt}</p><div class="pw-list">${rows}</div></div>`;
@@ -397,13 +463,13 @@ function renderPlan(){
 }
 
 function renderLib(){
-  const L=[["Vélo + renfo · lundi",D.bike],["Côtes · 500 m à 8 %",D.hills],["Fractionné long · allure semi à 10 km",D.intervals.concat(["Progression : 5×1 000 m → 3×2 000 m → 4×2 000 m → 3×3 000 m → 3×4 000 m → 2×5 000 m."])],["Footing · mercredi",D.footing],["Endurance fondamentale · jeudi",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
+  const L=[["Vélo + renfo · lundi",D.bike],["Côtes · 500 m à 8 %",D.hills],["Fractionné long · allure semi à 10 km",D.intervals.concat(["Progression : 5×1 000 m → 3×2 000 m → 4×2 000 m → 3×3 000 m → 3×4 000 m → 2×5 000 m."])],["Endurance fondamentale (EF) · mercredi et jeudi",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
   $("lib").innerHTML=L.map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 }
 
 function renderCount(){
-  const n=Object.keys(order).length;
-  $("count").textContent=n?`${n} semaine${n>1?"s":""} avec des séances échangées.`:"Aucune séance échangée.";
+  const n=new Set([...Object.keys(order),...Object.keys(mods)]).size;
+  $("count").textContent=n?`${n} semaine${n>1?"s":""} modifiée${n>1?"s":""} (échanges, séances passées en EF ou durées changées).`:"Aucune modification.";
   $("reset").disabled=!n;
 }
 
@@ -417,7 +483,13 @@ function goWeek(i){vw=Math.min(Math.max(i,0),W.length-1);picked=null;renderWeek(
 function swap(a,b){
   const o=[...ord(vw)];[o[a],o[b]]=[o[b],o[a]];
   if(o.every((d,k)=>d===DAYS[k]))delete order[vw];else order[vw]=o;
-  save();renderCount();
+  commit();
+}
+function setMod(src,v){
+  const m=mods[vw]||(mods[vw]={});
+  if(v==null)delete m[src];else m[src]=v;
+  if(!Object.keys(m).length)delete mods[vw];
+  commit();
 }
 
 // Événements : semaine
@@ -425,28 +497,38 @@ $("prev").onclick=()=>{if(vw>0){vw--;picked=null;renderWeek()}};
 $("next").onclick=()=>{if(vw<W.length-1){vw++;picked=null;renderWeek()}};
 $("to-now").onclick=()=>goWeek(home);
 const days=$("days");
+const srcOf=li=>ord(vw)[+li.dataset.p];
 days.addEventListener("click",e=>{
   const li=e.target.closest(".day");if(!li)return;
   const p=li.dataset.p===""?null:+li.dataset.p;
+  if(e.target.closest("[data-undo]")){setMod(srcOf(li),null);renderWeek();return}
   if(e.target.closest(".swap")){
     if(picked===null)picked=p;else if(picked===p)picked=null;else{swap(picked,p);picked=null}
     renderWeek();days.querySelector(`.day[data-k="${li.dataset.k}"] .swap`)?.focus();return;
   }
+  if(e.target.closest(".edit"))return;
   if(picked!==null&&li.classList.contains("target")){swap(picked,p);picked=null;renderWeek();return}
-  const body=e.target.closest(".d-body");
-  if(body&&!body.disabled){const id=vw+":"+li.dataset.k;open.has(id)?open.delete(id):open.add(id);renderWeek();days.querySelector(`.day[data-k="${li.dataset.k}"] .d-body`)?.focus()}
+  const head=e.target.closest(".d-head");
+  if(head&&!head.disabled){const id=vw+"-"+li.dataset.k;open.has(id)?open.delete(id):open.add(id);renderWeek();days.querySelector(`.day[data-k="${li.dataset.k}"] .d-head`)?.focus()}
+});
+days.addEventListener("submit",e=>{
+  e.preventDefault();
+  const li=e.target.closest(".day"),src=srcOf(li),v=Math.round(+e.target.elements.min.value);
+  if(!(v>=10&&v<=600))return;
+  const b=slotInfo(W[vw],src);
+  setMod(src,v===(b.long??b.ef)?null:v);renderWeek();
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&picked!==null){picked=null;renderWeek()}});
 const dropTarget=e=>{const li=e.target.closest(".day");return li&&drag!==null&&li.hasAttribute("draggable")?li:null};
-days.addEventListener("dragstart",e=>{const li=e.target.closest(".day");if(!li||!li.hasAttribute("draggable"))return;drag=+li.dataset.p;picked=null;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",li.textContent);li.classList.add("dragging")});
+days.addEventListener("dragstart",e=>{const li=e.target.closest(".day");if(!li||!li.hasAttribute("draggable")||e.target.closest(".edit"))return;drag=+li.dataset.p;picked=null;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",li.textContent);li.classList.add("dragging")});
 days.addEventListener("dragend",()=>{drag=null;days.querySelectorAll(".over,.dragging").forEach(x=>x.classList.remove("over","dragging"))});
 days.addEventListener("dragover",e=>{if(dropTarget(e)){e.preventDefault();e.dataTransfer.dropEffect="move"}});
 days.addEventListener("dragenter",e=>{dropTarget(e)?.classList.add("over")});
 days.addEventListener("dragleave",e=>{const li=e.target.closest(".day");if(li&&!li.contains(e.relatedTarget))li.classList.remove("over")});
 days.addEventListener("drop",e=>{const li=dropTarget(e);if(!li)return;e.preventDefault();const a=drag;drag=null;if(a!==+li.dataset.p)swap(a,+li.dataset.p);renderWeek()});
-// Balayage horizontal pour changer de semaine
+// Balayage horizontal pour changer de semaine (hors champs de saisie)
 let tx=null,ty=null;
-$("v-week").addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+$("v-week").addEventListener("touchstart",e=>{if(e.target.closest("input,.edit")){tx=null;return}const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
 $("v-week").addEventListener("touchend",e=>{
   if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
   if(Math.abs(dx)>70&&Math.abs(dy)<45){dx<0?$("next").click():$("prev").click()}
@@ -455,13 +537,19 @@ $("v-week").addEventListener("touchend",e=>{
 // Événements : onglets, plan, infos
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>show(t.dataset.v));
 $("plan-list").addEventListener("click",e=>{const b=e.target.closest(".pw");if(b)goWeek(+b.dataset.i)});
-$("reset").onclick=()=>{order={};save();renderCount();renderWeek()};
+let armed=null;
+$("reset").onclick=()=>{
+  const btn=$("reset");
+  if(!armed){btn.textContent="Confirmer : tout effacer";armed=setTimeout(()=>{armed=null;btn.textContent="Revenir au plan d'origine"},4000);return}
+  clearTimeout(armed);armed=null;btn.textContent="Revenir au plan d'origine";
+  order={};mods={};commit();renderWeek();
+};
 
-// Profil : barres = durée de la sortie longue, courses en drapeau
-(function(){
-  const svg=$("chart"),NS="http://www.w3.org/2000/svg";
+// Profil : barres = durée de la sortie longue (avec modifications), courses en drapeau
+function drawChart(){
+  const svg=$("chart"),NS="http://www.w3.org/2000/svg";svg.textContent="";
   const L=44,R=990,T=40,B=210,maxM=480,bw=(R-L)/W.length;
-  const y=m=>B-(m/maxM)*(B-T);
+  const y=m=>B-(Math.min(m,maxM)/maxM)*(B-T);
   const el=(tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
   [0,120,240,360].forEach(m=>{el("line",{x1:L,x2:R,y1:y(m),y2:y(m),class:"c-grid"});el("text",{x:L-8,y:y(m)+3,"text-anchor":"end",class:"c-axis"},m/60+" h")});
   PHASES.forEach(p=>{
@@ -471,21 +559,108 @@ $("reset").onclick=()=>{order={};save();renderCount();renderWeek()};
   });
   const raceMin={"35 km":195,"50 km":285,"74 km":450};
   W.forEach((w,i)=>{
-    const x=L+i*bw+2,wd=bw-4;
-    let m=w.r,cls={C:"c-load",A:"c-lightw",T:"c-taper",Rc:"c-lightw"}[w.t];
-    if(w.t==="Rc")m=75;
+    const x=L+i*bw+2,wd=bw-4,s=effSlot(w,i,"sat");
+    let m=s.long??s.ef??75,cls={C:"c-load",A:"c-lightw",T:"c-taper",Rc:"c-lightw"}[w.t];
     if(w.t==="R"){
       m=raceMin[w.race];cls="c-race";
       el("text",{x:x+wd/2,y:y(m)-6,"text-anchor":w.final?"end":"middle",class:"c-racelbl"},w.race);
     }
-    const r=el("rect",{x,y:y(m),width:wd,height:B-y(m),rx:1.5,class:cls+" c-bar"});
-    r.addEventListener("click",()=>goWeek(i));
+    el("rect",{x,y:y(m),width:wd,height:B-y(m),rx:1.5,class:cls+" c-bar"}).addEventListener("click",()=>goWeek(i));
   });
   PHASES.forEach(p=>{const d=monday(p.from-1);el("text",{x:L+(p.from-1)*bw,y:B+16,class:"c-axis"},"S"+p.from+" · "+fmtD(d))});
   el("text",{x:R,y:B+32,"text-anchor":"end",class:"c-axis"},"Courses : durée estimée (35 ≈ 3 h 15, 50 ≈ 4 h 45, 74 ≈ 7 h 30)");
-})();
+}
 
-renderWeek();renderPlan();renderLib();renderCount();
+// Synchronisation par Gist GitHub. Réutilisable telle quelle dans d'autres apps :
+// un Gist secret par app (repéré par sa description), un jeton commun à toutes les apps du même domaine.
+function GistSync({app,getLocal,onRemote,onStatus}){
+  const TK="pwa-sync-token",GK=app+"-gist-id",DESC="pwa-sync · "+app,FILE=app+".json",API="https://api.github.com";
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+  let timer=null,busy=false,again=false;
+  async function api(path,opt={}){
+    let r;
+    try{r=await fetch(API+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+get(TK),Accept:"application/vnd.github+json","Content-Type":"application/json"}})}
+    catch(e){throw Object.assign(new Error("GitHub injoignable"),{net:true})}
+    if(r.status===401)throw Object.assign(new Error("jeton refusé"),{auth:true});
+    if(r.status===404)throw Object.assign(new Error("introuvable"),{missing:true});
+    if(!r.ok)throw new Error("GitHub a répondu "+r.status);
+    return r.json();
+  }
+  async function gistId(){
+    const id=get(GK);if(id)return id;
+    for(let page=1;page<=10;page++){
+      const list=await api(`/gists?per_page=100&page=${page}`);
+      const g=list.find(g=>g.description===DESC);if(g){set(GK,g.id);return g.id}
+      if(list.length<100)break;
+    }
+    return null;
+  }
+  async function read(id){
+    let g;
+    try{g=await api("/gists/"+id)}catch(e){if(e.missing){set(GK,null);return null}throw e}
+    const f=g.files[FILE];if(!f)return null;
+    try{return JSON.parse(f.truncated?await (await fetch(f.raw_url,{cache:"no-store"})).text():f.content)}catch(e){return null}
+  }
+  async function write(id,data){
+    const files={[FILE]:{content:JSON.stringify(data)}};
+    if(id)return api("/gists/"+id,{method:"PATCH",body:JSON.stringify({files})});
+    const g=await api("/gists",{method:"POST",body:JSON.stringify({description:DESC,public:false,files})});
+    set(GK,g.id);
+  }
+  async function run(){
+    if(!get(TK)){onStatus({state:"off"});return}
+    if(!navigator.onLine){onStatus({state:"offline"});return}
+    if(busy){again=true;return}
+    busy=true;onStatus({state:"busy"});
+    try{
+      let id=await gistId();
+      const remote=id?await read(id):null;if(remote===null)id=get(GK);
+      const local=getLocal();
+      if(remote&&(remote.updatedAt||0)>(local.updatedAt||0))onRemote(remote);
+      else if(!remote||(local.updatedAt||0)>(remote.updatedAt||0))await write(id,local);
+      onStatus({state:"ok",at:new Date()});
+    }catch(e){if(e.auth){set(TK,null);set(GK,null)}onStatus({state:"error",auth:!!e.auth,net:!!e.net,msg:e.message})}
+    finally{busy=false;if(again){again=false;run()}}
+  }
+  return {
+    connected:()=>!!get(TK),
+    connect(token){set(TK,token.trim());set(GK,null);return run()},
+    disconnect(){set(TK,null);set(GK,null);onStatus({state:"off"})},
+    run,
+    schedule(){if(!get(TK))return;clearTimeout(timer);timer=setTimeout(run,1200)}
+  };
+}
+
+let lastSync=null;
+const sync=GistSync({
+  app:"prepa74",
+  getLocal:()=>({app:"prepa74",updatedAt,order,mods}),
+  onRemote:d=>{order=d.order||{};mods=d.mods||{};updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
+  onStatus:showSync
+});
+function showSync(s){
+  const on=sync.connected(),st=$("sync-status");
+  $("sync-off").hidden=on;$("sync-on").hidden=!on;
+  st.className="status";
+  if(s.state==="ok"){lastSync=s.at;st.classList.add("ok");st.textContent="Synchronisé à "+s.at.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+"."}
+  else if(s.state==="busy")st.textContent="Synchronisation…";
+  else if(s.state==="offline")st.textContent="Hors ligne : la synchronisation reprendra au retour du réseau.";
+  else if(s.state==="error"){
+    st.classList.add("err");
+    st.textContent=s.auth?"GitHub refuse ce jeton. Vérifie qu'il a l'accès « gist » et qu'il n'a pas expiré, puis reconnecte cet appareil."
+      :s.net?"Impossible de joindre GitHub depuis cette page. La synchronisation marche dans l'application installée, avec du réseau."
+      :"Synchronisation impossible ("+s.msg+"). Nouvel essai à la prochaine modification.";
+  }
+  else st.textContent=lastSync?"":"Cet appareil n'est pas connecté : tes modifications restent sur cet appareil.";
+}
+$("sync-form").addEventListener("submit",e=>{e.preventDefault();const t=$("sync-token").value;$("sync-token").value="";if(t.trim())sync.connect(t)});
+$("sync-now").onclick=()=>sync.run();
+$("sync-out").onclick=()=>sync.disconnect();
+addEventListener("online",()=>sync.run());
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync.run()});
+
+renderWeek();renderPlan();renderLib();renderCount();drawChart();showSync({state:"off"});sync.run();
 </script>
 
 <script>
