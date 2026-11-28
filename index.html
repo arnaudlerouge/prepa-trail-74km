@@ -168,7 +168,7 @@ footer{font-size:.85rem;color:var(--muted);max-width:72ch;display:grid;gap:6px}
       <span><i class="sw" style="background:var(--race)"></i>Course</span>
     </div>
   </div>
-  <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 31 semaines, de 2 h 30 fin novembre à 6 h début juin, avec les courses de 35, 50 et 74 km"></svg></div>
+  <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 31 semaines, de 2 h 30 fin novembre à 6 h fin mai, avec les courses de 35, 50 et 74 km"></svg></div>
 </section>
 
 <section class="two">
@@ -243,7 +243,7 @@ footer{font-size:.85rem;color:var(--muted);max-width:72ch;display:grid;gap:6px}
 const PHASES=[
  {from:1,to:10,name:"Vers le 35 km",sub:"30 nov. → 7 févr.",txt:"Installer le rythme 3 + 1 et l'aérobie. Sortie longue de 2 h 30 dès la première semaine, jusqu'à 3 h 30. EF à 1 h 15–1 h 20, côtes de 6 à 8 répétitions, premiers blocs à allure 10 km et semi. Course le 30 janvier, puis une semaine de récupération."},
  {from:11,to:18,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, EF à 1 h 25–1 h 30, blocs de 2 000 à 3 000 m entre allure semi et 10 km. Mini-affûtage en semaine 16, course le 27 mars, puis une semaine de récupération."},
- {from:19,to:28,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Le cœur de la prépa. EF à 1 h 35–1 h 45, blocs jusqu'à 2×5 000 m à allure semi, sorties longues de 4 h 30 à 6 h (sem. 27) avec la dernière heure à allure course."},
+ {from:19,to:28,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Le cœur de la prépa. EF à 1 h 35–1 h 45, blocs jusqu'à 2×5 000 m à allure semi, sorties longues de 4 h 30 à 6 h (sem. 25, 6 semaines avant la course), puis 5 h en semaine 27 avec la dernière heure à allure course."},
  {from:29,to:31,name:"Affûtage",sub:"14 juin → 2 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le vendredi 2 juillet."}
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
@@ -272,9 +272,9 @@ const W=[
  {t:"A",ef:60,q:"Côtes souples 6×500 m",r:90},
  {t:"C",ef:100,q:"4×2 000 m allure 10 km, r. 2'",r:270},
  {t:"C",ef:100,q:"Côtes 12×500 m",r:300,n:"Dernière heure à allure 74 km"},
- {t:"C",ef:100,q:"3×4 000 m allure semi, r. 3'",r:330,n:"Dernière heure à allure 74 km"},
+ {t:"C",ef:100,q:"3×4 000 m allure semi, r. 3'",r:360,n:"Pic : 6 h en conditions de course"},
  {t:"A",ef:65,q:"Fartlek 10×1' vif / 1' trot",r:90},
- {t:"C",ef:105,q:"Côtes 10×500 m + 15' allure semi",r:360,n:"Pic : 6 h en conditions de course"},
+ {t:"C",ef:105,q:"Côtes 10×500 m + 15' allure semi",r:300,n:"5 h, dernière heure à allure 74 km"},
  {t:"C",ef:105,q:"2×5 000 m allure semi, r. 3'",r:240,n:"Dernière sortie longue"},
  {t:"T",ef:75,q:"Côtes 8×500 m",r:150,n:"Volume −30 %"},
  {t:"T",ef:60,q:"4×1 000 m allure 10 km, r. 1'30",r:90,n:"Volume −50 %"},
