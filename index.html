@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b4f">
+<meta name="description" content="Plan d'entraînement de 31 semaines vers le trail de 74 km du 2 juillet 2027.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Prépa Trail 74 km 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout : en-tête « dossard », profil de la saison façon profil altimétrique, semaine type, bibliothèque de séances, puis 31 semaines groupées par phase. */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#1b2420; --muted:#5d6b64; --line:#d8ded9;
+  --pine:#2f6b4f; --pine-soft:#e2eee7; --light:#e9edf3; --light-ink:#45607f;
+  --race:#d9541e; --race-soft:#fbe6dc; --taper:#7a5ea8; --taper-soft:#eee8f6;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111614; --surface:#18201c; --ink:#e4ebe6; --muted:#97a69e; --line:#2c3732;
+  --pine:#6fbf95; --pine-soft:#1f3329; --light:#1d2530; --light-ink:#9db6d3;
+  --race:#f07a45; --race-soft:#3a2219; --taper:#b59ce0; --taper-soft:#2a2238; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#18201c; --ink:#e4ebe6; --muted:#97a69e; --line:#2c3732;
+  --pine:#6fbf95; --pine-soft:#1f3329; --light:#1d2530; --light-ink:#9db6d3;
+  --race:#f07a45; --race-soft:#3a2219; --taper:#b59ce0; --taper-soft:#2a2238; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(2.4rem,6vw,3.6rem)}
+h2{font-size:1.9rem}
+h3{font-size:1.25rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Dossard */
+.bib{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.bib-lead{display:grid;gap:12px}
+.bib-lead p{max-width:62ch;color:var(--muted)}
+.status{font-family:var(--f-mono);font-size:.8rem;color:var(--pine)}
+.races{display:grid;gap:8px}
+.race{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.race .km{font-family:var(--f-display);font-size:1.7rem;font-weight:700;line-height:1}
+.race.final{border-color:var(--race)}
+.race.final .km{color:var(--race)}
+.race .when{font-size:.9rem}
+.race .gap{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:right}
+@media (max-width:760px){.bib{grid-template-columns:1fr}}
+
+/* Profil */
+.profile{display:grid;gap:12px}
+.profile-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 10px 6px;overflow-x:auto}
+.chart-box svg{display:block;width:100%;min-width:680px;height:auto}
+.c-grid{stroke:var(--line);stroke-width:1}
+.c-axis{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.c-phase{fill:var(--ink);font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.04em}
+.c-load{fill:var(--pine)}
+.c-lightw{fill:var(--light-ink);opacity:.55}
+.c-taper{fill:var(--taper)}
+.c-race{fill:var(--race)}
+.c-racelbl{fill:var(--race);font-family:var(--f-display);font-size:13px;font-weight:700}
+.c-sep{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
+
+/* Semaine type + bibliothèque */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin-top:14px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 8px;display:grid;gap:4px;align-content:start;min-height:96px;min-width:0}
+.day b{font-family:var(--f-display);font-size:1rem;letter-spacing:.04em}
+.day span{font-size:.82rem;color:var(--muted);line-height:1.3;overflow-wrap:anywhere;hyphens:auto}
+.day.key{border-color:var(--pine)}
+.day.key b{color:var(--pine)}
+.day.off{background:transparent;border-style:dashed}
+@media (max-width:620px){.day{min-height:0}}
+.note{font-size:.88rem;color:var(--muted);margin-top:12px;max-width:62ch}
+.lib{display:grid;gap:10px;margin-top:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;list-style-position:outside}
+summary:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:2px}
+details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.92rem}
+
+/* Plan */
+.phase{display:grid;gap:10px}
+.phase-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.phase-head p{color:var(--muted);font-size:.92rem;max-width:72ch;flex-basis:100%}
+.tbl-box{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.wk{white-space:nowrap}
+td.wk .n{font-family:var(--f-display);font-size:1.15rem;font-weight:700}
+td.wk .d{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.chip.C{background:var(--pine-soft);color:var(--pine)}
+.chip.A{background:var(--light);color:var(--light-ink)}
+.chip.R{background:var(--race);color:var(--surface)}
+.chip.Rc{background:var(--light);color:var(--light-ink)}
+.chip.T{background:var(--taper-soft);color:var(--taper)}
+tr.A td,tr.Rc td{background:color-mix(in srgb,var(--light) 55%,transparent)}
+tr.R td{background:var(--race-soft)}
+tr.T td{background:color-mix(in srgb,var(--taper-soft) 60%,transparent)}
+tr.now td:first-child{box-shadow:inset 4px 0 0 var(--pine)}
+td .sub{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+td.long b{font-family:var(--f-mono);font-weight:600}
+td.race-cell b{color:var(--race);font-family:var(--f-display);font-size:1.1rem}
+.dim{color:var(--muted)}
+/* Échange de séances */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.toolbar p{font-size:.9rem;color:var(--muted);max-width:72ch}
+.toolbar .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar button{font:600 .85rem var(--f-body);color:var(--pine);background:transparent;border:1px solid var(--pine);border-radius:5px;padding:6px 12px;cursor:pointer}
+.toolbar button:hover{background:var(--pine-soft)}
+.toolbar button:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+#count{font-family:var(--f-mono);font-size:.75rem;color:var(--pine)}
+td.slot{cursor:grab;transition:background .12s,box-shadow .12s;user-select:none;-webkit-user-select:none}
+td.slot:hover{box-shadow:inset 0 0 0 1px var(--pine)}
+td.slot:focus-visible{outline:2px solid var(--pine);outline-offset:-2px}
+td.slot.fixed{cursor:default}
+td.slot.fixed:hover{box-shadow:none}
+td.slot.moved{box-shadow:inset 3px 0 0 var(--pine)}
+td.slot.dragging{opacity:.45}
+td.slot.over,td.slot.picked{box-shadow:inset 0 0 0 2px var(--pine);background:var(--pine-soft)}
+td .from{display:block;font-family:var(--f-mono);font-size:.66rem;color:var(--pine);margin-top:3px}
+@media (prefers-reduced-motion:reduce){td.slot{transition:none}}
+footer{font-size:.85rem;color:var(--muted);max-width:72ch;display:grid;gap:6px}
+@media (prefers-reduced-motion:no-preference){details[open] ul{animation:fade .2s ease}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="wrap" lang="fr">
+
+<header class="bib">
+  <div class="bib-lead">
+    <span class="eyebrow">Plan d'entraînement · 31 semaines · 30 nov. 2026 → 2 juil. 2027</span>
+    <h1>Prépa Trail 74 km 2027</h1>
+    <p>Cycles de 3 semaines de charge et 1 semaine allégée. Quatre séances de course par semaine (qualité, footing 1 h, endurance fondamentale, sortie longue) et un jour vélo + renfo. Repos complet le vendredi et le dimanche. Parcours final roulant, environ 500 m D+.</p>
+    <p class="status" id="status"></p>
+  </div>
+  <div class="races">
+    <div class="race"><span class="km">35 km</span><span class="when">Sam. 30 janvier 2027<br><span class="dim">Course préparatoire 1</span></span><span class="gap">sem. 9</span></div>
+    <div class="race"><span class="km">50 km</span><span class="when">Sam. 27 mars 2027<br><span class="dim">8 sem. après le 35 · 14 sem. avant le 74</span></span><span class="gap">sem. 17</span></div>
+    <div class="race final"><span class="km">74 km</span><span class="when">Ven. 2 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">sem. 31</span></div>
+  </div>
+</header>
+
+<section class="profile" aria-labelledby="h-prof">
+  <div class="profile-head">
+    <div><span class="eyebrow">Profil de la saison</span><h2 id="h-prof">Durée de la sortie longue, semaine par semaine</h2></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--pine)"></i>Charge</span>
+      <span><i class="sw" style="background:var(--light-ink);opacity:.55"></i>Allégée / récup</span>
+      <span><i class="sw" style="background:var(--taper)"></i>Affûtage</span>
+      <span><i class="sw" style="background:var(--race)"></i>Course</span>
+    </div>
+  </div>
+  <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 31 semaines, de 2 h 30 fin novembre à 6 h début juin, avec les courses de 35, 50 et 74 km"></svg></div>
+</section>
+
+<section class="two">
+  <div>
+    <span class="eyebrow">Semaine type (charge)</span>
+    <h2>Où tombent les séances</h2>
+    <div class="days">
+      <div class="day"><b>LUN</b><span>Vélo 1 h tranquille + renfo / gainage 30'</span></div>
+      <div class="day key"><b>MAR</b><span>Qualité : côtes ou fractionné long</span></div>
+      <div class="day key"><b>MER</b><span>Footing 1 h</span></div>
+      <div class="day key"><b>JEU</b><span>EF, de 1 h 15 à 1 h 45</span></div>
+      <div class="day off"><b>VEN</b><span>Repos</span></div>
+      <div class="day key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
+      <div class="day off"><b>DIM</b><span>Repos</span></div>
+    </div>
+    <p class="note">Côtes et fractionné long alternent d'une semaine à l'autre. Le vélo du lundi sert de récupération active après la sortie du samedi, le renfo se fait juste après. Le 35 et le 50 km sont placés le samedi ; s'ils tombent le dimanche, décale le week-end d'un jour. En semaine allégée, la sortie longue ne dépasse pas 1 h 30.</p>
+    <p class="note"><b>Allures.</b> EF et footing : 65–75 % FCmax, aisance respiratoire totale. Allure semi : 85–88 % FCmax. Allure 10 km : 88–92 % FCmax. Allure 74 km : environ 70 % FCmax.</p>
+  </div>
+  <div>
+    <span class="eyebrow">Bibliothèque</span>
+    <h2>Contenu des séances</h2>
+    <div class="lib">
+      <details open><summary>Côtes · 500 m à 8 % (≈ 40 m D+ par répétition)</summary>
+        <ul>
+          <li>Échauffement 20' en EF + 4 gammes (montées de genoux, talons-fesses, foulées bondissantes).</li>
+          <li>Montée en course, buste droit, petits pas, intensité allure 10 km (≈ 2'30–3'). Descente en trottinant = récupération.</li>
+          <li>Retour au calme 10'. De 6 à 12 répétitions sur la saison.</li>
+          <li>Avec 500 m D+ sur le 74 km, les côtes servent surtout à la force et à l'économie de course.</li>
+        </ul></details>
+      <details><summary>Fractionné long · entre allure semi et allure 10 km</summary>
+        <ul>
+          <li>Échauffement 20' + 3 accélérations progressives. Retour au calme 10'.</li>
+          <li>Progression : 5×1 000 m allure 10 km → 3×2 000 m allure semi → 4×2 000 m → 3×3 000 m → 3×4 000 m → 2×5 000 m allure semi.</li>
+          <li>Récupération en trot : 1'30 à 3' selon la longueur des blocs.</li>
+          <li>Sur terrain plat et roulant, proche de celui de la course.</li>
+        </ul></details>
+      <details><summary>Footing · 1 h le mercredi</summary>
+        <ul>
+          <li>Footing en aisance, sans montre à regarder. 45' en semaine allégée et pendant l'affûtage.</li>
+          <li>Le lendemain de la séance qualité : il sert à récupérer, pas à travailler.</li>
+        </ul></details>
+      <details><summary>Sortie longue · samedi</summary>
+        <ul>
+          <li>Course continue en EF, marche seulement dans les côtes raides.</li>
+          <li>Dès 3 h : tester ravitaillement et boisson toutes les 30–40' (≈ 60 g de glucides/h).</li>
+          <li>À partir de 4 h 30 : sac, chaussures et tenue de course. Dernière heure à allure 74 km sur les sorties de la phase spécifique.</li>
+        </ul></details>
+      <details><summary>Vélo + renfo · lundi</summary>
+        <ul>
+          <li>Vélo 1 h en zone 1–2, cadence 85–95 tr/min, sans relances.</li>
+          <li>Renfo 30' juste après : planche 3×45", latéral 3×30" par côté, squats 3×15, fentes 3×10 par jambe, mollets excentriques 3×15, proprioception 3×30".</li>
+          <li>Semaine allégée : vélo 45' + 20' de mobilité et gainage.</li>
+        </ul></details>
+    </div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <p>Glisse une séance sur un autre jour de la même semaine pour échanger les deux. Sur téléphone ou au clavier : touche une séance, puis celle avec laquelle l'échanger. Les échanges sont gardés dans ce navigateur.</p>
+  <div class="act"><span id="count" aria-live="polite"></span><button type="button" id="reset" hidden>Rétablir le plan d'origine</button></div>
+</div>
+
+<section id="plan" style="display:grid;gap:36px" aria-label="Plan semaine par semaine"></section>
+
+<footer>
+  <p>Repères pour adapter : en cas de fatigue anormale ou de douleur, transforme la séance qualité en footing et raccourcis la sortie longue. Une semaine ratée ne se rattrape pas, on reprend le plan là où il en est.</p>
+  <p>Le 35 et le 50 km sont à caler sur de vraies épreuves fin janvier et fin mars : un écart d'une semaine se gère en décalant le cycle concerné.</p>
+</footer>
+</div>
+
+<script>
+const PHASES=[
+ {from:1,to:10,name:"Vers le 35 km",sub:"30 nov. → 7 févr.",txt:"Installer le rythme 3 + 1 et l'aérobie. Sortie longue de 2 h 30 dès la première semaine, jusqu'à 3 h 30. EF à 1 h 15–1 h 20, côtes de 6 à 8 répétitions, premiers blocs à allure 10 km et semi. Course le 30 janvier, puis une semaine de récupération."},
+ {from:11,to:18,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, EF à 1 h 25–1 h 30, blocs de 2 000 à 3 000 m entre allure semi et 10 km. Mini-affûtage en semaine 16, course le 27 mars, puis une semaine de récupération."},
+ {from:19,to:28,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Le cœur de la prépa. EF à 1 h 35–1 h 45, blocs jusqu'à 2×5 000 m à allure semi, sorties longues de 4 h 30 à 6 h (sem. 27) avec la dernière heure à allure course."},
+ {from:29,to:31,name:"Affûtage",sub:"14 juin → 2 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le vendredi 2 juillet."}
+];
+// t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
+const W=[
+ {t:"C",ef:75,q:"Côtes 6×500 m",r:150},
+ {t:"C",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:165},
+ {t:"C",ef:75,q:"Côtes 7×500 m",r:180},
+ {t:"A",ef:60,q:"Fartlek 8×1' vif / 1' trot",r:90,n:"Semaine de Noël"},
+ {t:"C",ef:80,q:"3×2 000 m allure semi, r. 2'",r:180},
+ {t:"C",ef:80,q:"Côtes 8×500 m",r:195},
+ {t:"C",ef:80,q:"6×1 000 m allure 10 km, r. 1'30",r:210,n:"Dernière sortie longue avant le 35 km"},
+ {t:"A",ef:60,q:"Côtes souples 5×500 m",r:90},
+ {t:"R",race:"35 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"Footing 45'",thu:"EF 45'",n:"Course de préparation : tester allure et ravito"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"Footing 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 35 km"},
+ {t:"C",ef:85,q:"Côtes 9×500 m",r:180},
+ {t:"C",ef:85,q:"4×2 000 m entre allure semi et 10 km, r. 2'",r:210},
+ {t:"C",ef:85,q:"Côtes 10×500 m",r:240},
+ {t:"A",ef:60,q:"Fartlek 10×1' vif / 1' trot",r:90},
+ {t:"C",ef:90,q:"3×3 000 m allure semi, r. 2'30",r:255,n:"Dernière sortie longue avant le 50 km"},
+ {t:"C",ef:80,q:"Côtes 8×500 m",r:150,n:"Mini-affûtage : volume réduit"},
+ {t:"R",race:"50 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"Footing 45'",thu:"EF 45'",n:"Répétition du 74 km : allure, ravito, matériel"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"Footing 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 50 km"},
+ {t:"C",ef:95,q:"Côtes 10×500 m",r:180,n:"Reprise"},
+ {t:"C",ef:95,q:"2×5 000 m allure semi, r. 3'",r:240},
+ {t:"C",ef:95,q:"Côtes 12×500 m",r:270},
+ {t:"A",ef:60,q:"Côtes souples 6×500 m",r:90},
+ {t:"C",ef:100,q:"4×2 000 m allure 10 km, r. 2'",r:270},
+ {t:"C",ef:100,q:"Côtes 12×500 m",r:300,n:"Dernière heure à allure 74 km"},
+ {t:"C",ef:100,q:"3×4 000 m allure semi, r. 3'",r:330,n:"Dernière heure à allure 74 km"},
+ {t:"A",ef:65,q:"Fartlek 10×1' vif / 1' trot",r:90},
+ {t:"C",ef:105,q:"Côtes 10×500 m + 15' allure semi",r:360,n:"Pic : 6 h en conditions de course"},
+ {t:"C",ef:105,q:"2×5 000 m allure semi, r. 3'",r:240,n:"Dernière sortie longue"},
+ {t:"T",ef:75,q:"Côtes 8×500 m",r:150,n:"Volume −30 %"},
+ {t:"T",ef:60,q:"4×1 000 m allure 10 km, r. 1'30",r:90,n:"Volume −50 %"},
+ {t:"R",race:"74 km",final:true,mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"Footing 30'",thu:"15' décrassage + 4 lignes droites",n:"Course le vendredi. Samedi et dimanche : repos"}
+];
+const LBL={C:"Charge",A:"Allégée",R:"Course",Rc:"Récup",T:"Affûtage"};
+const START=new Date(2026,10,30);
+const DAY=864e5;
+const fmtH=m=>{const h=Math.floor(m/60),mm=m%60;return h+" h"+(mm?" "+String(mm).padStart(2,"0"):"")};
+const fmtD=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+const monday=i=>new Date(START.getTime()+i*7*DAY);
+const raceDate=i=>W[i].final?new Date(2027,6,2):new Date(monday(i).getTime()+5*DAY);
+
+function cells(w){
+  const easy=w.t==="A"||w.t==="T";
+  return {
+    mon:w.mon??(easy?"Vélo 45' + mobilité / gainage 20'":"Vélo 1 h + renfo 30'"),
+    tue:w.tue??w.q,
+    wed:w.wed??(easy?"Footing 45'":"Footing 1 h"),
+    thu:w.thu??("EF "+fmtH(w.ef)),
+    sat:w.sat
+  };
+}
+
+// Plan : chaque semaine garde l'ordre de ses 5 jours de séance, modifiable par échange
+const DAYS=["mon","tue","wed","thu","sat"],DLBL={mon:"lun.",tue:"mar.",wed:"mer.",thu:"jeu.",sat:"sam."};
+const KEY="prepa74-ordre-v1";
+let order={};
+try{order=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){order={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(order))}catch(e){}};
+const ord=i=>order[i]||DAYS;
+let picked=null,drag=null;
+
+function slot(w,i,src){
+  const c=cells(w);
+  if(src!=="sat")return {cls:"",html:c[src]};
+  if(w.t==="R")return {cls:"race-cell",fixed:true,html:`<b>${w.race}</b><span class="sub">${w.final?"Course · ven. 2 juil.":"Course · sam. "+fmtD(raceDate(i))}</span>`};
+  if(c.sat)return {cls:"long",html:c.sat};
+  return {cls:"long",html:`Sortie longue <b>${fmtH(w.r)}</b>`};
+}
+
+const today=new Date();today.setHours(0,0,0,0);
+const cur=Math.floor((today-START)/(7*DAY));
+const plan=document.getElementById("plan");
+function render(){
+  plan.innerHTML="";
+  PHASES.forEach(p=>{
+    const sec=document.createElement("div");sec.className="phase";
+    let rows="";
+    for(let n=p.from;n<=p.to;n++){
+      const i=n-1,w=W[i],m=monday(i),s=new Date(m.getTime()+5*DAY);
+      const tds=ord(i).map((src,pos)=>{
+        const sl=slot(w,i,src),moved=src!==DAYS[pos],sel=picked&&picked.i===i&&picked.p===pos;
+        const attrs=sl.fixed?"":` draggable="true" tabindex="0" title="Glisser pour échanger"`;
+        return `<td class="slot ${sl.cls}${moved?" moved":""}${sl.fixed?" fixed":""}${sel?" picked":""}" data-i="${i}" data-p="${pos}"${attrs}>${sl.html}${moved?`<span class="from">↔ prévu ${DLBL[src]}</span>`:""}</td>`;
+      }).join("");
+      rows+=`<tr class="${w.t}${i===cur?" now":""}">
+        <td class="wk"><span class="n">S${n}</span><span class="d">${fmtD(m)} → ${fmtD(s)}</span></td>
+        <td><span class="chip ${w.t}">${LBL[w.t]}</span></td>${tds}
+        <td class="dim">${w.n??""}</td></tr>`;
+    }
+    sec.innerHTML=`<div class="phase-head"><span class="eyebrow">Semaines ${p.from}–${p.to} · ${p.sub}</span><h2>${p.name}</h2><p>${p.txt}</p></div>
+    <div class="tbl-box"><table><thead><tr><th>Semaine</th><th>Type</th><th>Lun</th><th>Mar</th><th>Mer</th><th>Jeu</th><th>Sam</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    plan.appendChild(sec);
+  });
+  const n=Object.keys(order).length;
+  document.getElementById("reset").hidden=!n;
+  document.getElementById("count").textContent=n?`${n} semaine${n>1?"s":""} modifiée${n>1?"s":""}`:"";
+}
+const focusSlot=(i,p)=>plan.querySelector(`.slot[data-i="${i}"][data-p="${p}"]`)?.focus();
+function swap(i,a,b){
+  if(a===b)return;
+  const o=[...ord(i)];[o[a],o[b]]=[o[b],o[a]];
+  if(o.every((d,k)=>d===DAYS[k]))delete order[i];else order[i]=o;
+  save();render();
+}
+function pick(t){
+  if(!t||t.classList.contains("fixed"))return;
+  const i=+t.dataset.i,p=+t.dataset.p;
+  if(picked&&picked.i===i){const a=picked.p;picked=null;if(a===p)render();else swap(i,a,p)}
+  else{picked={i,p};render()}
+  focusSlot(i,p);
+}
+const dropTarget=e=>{const t=e.target.closest(".slot");return t&&drag&&!t.classList.contains("fixed")&&+t.dataset.i===drag.i?t:null};
+plan.addEventListener("dragstart",e=>{
+  const t=e.target.closest(".slot");if(!t||t.classList.contains("fixed"))return;
+  drag={i:+t.dataset.i,p:+t.dataset.p};picked=null;
+  e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",t.textContent);
+  t.classList.add("dragging");
+});
+plan.addEventListener("dragend",()=>{drag=null;plan.querySelectorAll(".over,.dragging").forEach(x=>x.classList.remove("over","dragging"))});
+plan.addEventListener("dragover",e=>{if(dropTarget(e)){e.preventDefault();e.dataTransfer.dropEffect="move"}});
+plan.addEventListener("dragenter",e=>{dropTarget(e)?.classList.add("over")});
+plan.addEventListener("dragleave",e=>{const t=e.target.closest(".slot");if(t&&!t.contains(e.relatedTarget))t.classList.remove("over")});
+plan.addEventListener("drop",e=>{const t=dropTarget(e);if(!t)return;e.preventDefault();const d=drag;drag=null;swap(d.i,d.p,+t.dataset.p)});
+plan.addEventListener("click",e=>pick(e.target.closest(".slot")));
+plan.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&picked){picked=null;render();return}
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("slot")){e.preventDefault();pick(e.target)}
+});
+document.getElementById("reset").addEventListener("click",()=>{order={};picked=null;save();render()});
+render();
+
+// Statut
+const st=document.getElementById("status");
+if(cur<0){const d=Math.round((START-today)/DAY);st.textContent=`Début le lundi 30 novembre 2026, dans ${d} jour${d>1?"s":""}.`}
+else if(cur<W.length){st.textContent=`Semaine en cours : S${cur+1} (${LBL[W[cur].t].toLowerCase()}).`}
+else{st.textContent="Plan terminé."}
+
+// Profil : barres = durée de la sortie longue, courses en drapeau
+(function(){
+  const svg=document.getElementById("chart"),NS="http://www.w3.org/2000/svg";
+  const L=44,R=990,T=40,B=210,maxM=480,bw=(R-L)/W.length;
+  const y=m=>B-(m/maxM)*(B-T);
+  const el=(tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+  [0,120,240,360].forEach(m=>{el("line",{x1:L,x2:R,y1:y(m),y2:y(m),class:"c-grid"});el("text",{x:L-8,y:y(m)+3,"text-anchor":"end",class:"c-axis"},m/60+" h")});
+  PHASES.forEach(p=>{
+    const x0=L+(p.from-1)*bw;
+    if(p.from>1)el("line",{x1:x0,x2:x0,y1:T-26,y2:B,class:"c-sep"});
+    el("text",{x:x0+4,y:T-16,class:"c-phase"},p.name.toUpperCase());
+  });
+  const raceMin={"35 km":195,"50 km":285,"74 km":450};
+  W.forEach((w,i)=>{
+    const x=L+i*bw+2,wd=bw-4;
+    let m=w.r,cls={C:"c-load",A:"c-lightw",T:"c-taper",Rc:"c-lightw"}[w.t];
+    if(w.t==="Rc")m=75;
+    if(w.t==="R"){
+      m=raceMin[w.race];cls="c-race";
+      el("text",{x:x+wd/2,y:y(m)-6,"text-anchor":w.final?"end":"middle",class:"c-racelbl"},w.race);
+    }
+    el("rect",{x,y:y(m),width:wd,height:B-y(m),rx:1.5,class:cls});
+  });
+  PHASES.forEach(p=>{const d=monday(p.from-1);el("text",{x:L+(p.from-1)*bw,y:B+16,class:"c-axis"},"S"+p.from+" · "+fmtD(d))});
+  el("text",{x:R,y:B+32,"text-anchor":"end",class:"c-axis"},"Courses : durée estimée (35 ≈ 3 h 15, 50 ≈ 4 h 45, 74 ≈ 7 h 30)");
+})();
+</script>
+
+<script>
+if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
