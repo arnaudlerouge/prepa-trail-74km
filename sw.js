@@ -1,10 +1,10 @@
 // Hors ligne : la page et ses fichiers sont gardés en cache.
 // La page est d'abord demandée au réseau pour recevoir les mises à jour du plan, puis lue en cache sans réseau.
-const VERSION = "prepa74-v2";
+const VERSION = "prepa74-v3";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
   // Page : réseau d'abord, cache si hors ligne
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-store" })
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
         .catch(() => caches.match("./index.html"))
     );
