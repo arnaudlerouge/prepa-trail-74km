@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6b4f">
-<meta name="description" content="Plan d'entraînement de 31 semaines vers le trail de 74 km du 2 juillet 2027.">
+<meta name="description" content="Plan d'entraînement de 29 semaines vers le trail de 74 km du 2 juillet 2027.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 31 semaines, « Infos » regroupe courses, profil, allures, contenu des séances et synchronisation. */
+/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 29 semaines, « Infos » regroupe courses, profil, allures, contenu des séances et synchronisation. */
 :root{
   --bg:#f3f5f2; --surface:#ffffff; --ink:#1b2420; --muted:#5d6b64; --line:#d8ded9;
   --pine:#2f6b4f; --pine-soft:#e2eee7; --light:#e9edf3; --light-ink:#45607f;
@@ -190,7 +190,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
-  <div class="page-h"><span class="eyebrow">31 semaines · 30 nov. 2026 → 2 juil. 2027</span><h1>Le plan</h1><p>Touche une semaine pour l'ouvrir.</p></div>
+  <div class="page-h"><span class="eyebrow">29 semaines · 14 déc. 2026 → 2 juil. 2027</span><h1>Le plan</h1><p>Touche une semaine pour l'ouvrir.</p></div>
   <div id="plan-list"></div>
 </section>
 
@@ -199,9 +199,9 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 
   <div class="sec"><h2>Courses</h2>
     <div class="races">
-      <div class="race-row"><span class="km">35 km</span><span class="when">Sam. 30 janvier 2027<br><span class="dim">Course préparatoire</span></span><span class="gap">S9</span></div>
-      <div class="race-row"><span class="km">50 km</span><span class="when">Sam. 27 mars 2027<br><span class="dim">8 sem. après le 35 · 14 sem. avant le 74</span></span><span class="gap">S17</span></div>
-      <div class="race-row final"><span class="km">74 km</span><span class="when">Ven. 2 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">S31</span></div>
+      <div class="race-row"><span class="km">35 km</span><span class="when">Sam. 30 janvier 2027<br><span class="dim">Course préparatoire</span></span><span class="gap">S7</span></div>
+      <div class="race-row"><span class="km">50 km</span><span class="when">Sam. 27 mars 2027<br><span class="dim">8 sem. après le 35 · 14 sem. avant le 74</span></span><span class="gap">S15</span></div>
+      <div class="race-row final"><span class="km">74 km</span><span class="when">Ven. 2 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">S29</span></div>
     </div>
   </div>
 
@@ -213,7 +213,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
       <span><i class="sw" style="background:var(--taper)"></i>Affûtage</span>
       <span><i class="sw" style="background:var(--race)"></i>Course</span>
     </div>
-    <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 31 semaines, de 2 h 30 fin novembre à 6 h fin mai, avec les courses de 35, 50 et 74 km"></svg></div>
+    <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 29 semaines, de 2 h 30 mi-décembre à 6 h fin mai, avec les courses de 35, 50 et 74 km"></svg></div>
   </div>
 
   <div class="sec"><h2>Semaine type</h2>
@@ -276,21 +276,19 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 
 <script>
 const PHASES=[
- {from:1,to:10,name:"Vers le 35 km",sub:"30 nov. → 7 févr.",txt:"Installer le rythme 3 + 1 et l'aérobie. Sortie longue de 2 h 30 à 3 h 30, premiers blocs à allure 10 km et semi. Course le 30 janvier, puis récupération."},
- {from:11,to:18,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, blocs de 2 000 à 3 000 m entre allure semi et 10 km. Course le 27 mars, puis récupération."},
- {from:19,to:28,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Sorties longues de 4 h 30 à 6 h (sem. 25), puis 5 h en semaine 27. Blocs jusqu'à 2×5 000 m à allure semi."},
- {from:29,to:31,name:"Affûtage",sub:"14 juin → 2 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le vendredi 2 juillet."}
+ {from:1,to:8,name:"Vers le 35 km",sub:"14 déc. → 7 févr.",txt:"Installer le rythme 3 + 1 et l'aérobie. Sortie longue de 2 h 30 à 3 h 30, premiers blocs à allure 10 km et semi. Course le 30 janvier, puis récupération."},
+ {from:9,to:16,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, blocs de 2 000 à 3 000 m entre allure semi et 10 km. Course le 27 mars, puis récupération."},
+ {from:17,to:26,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Sorties longues de 4 h 30 à 6 h (sem. 23), puis 5 h en semaine 25. Blocs jusqu'à 2×5 000 m à allure semi."},
+ {from:27,to:29,name:"Affûtage",sub:"14 juin → 2 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le vendredi 2 juillet."}
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
 const W=[
- {t:"C",ef:75,q:"Côtes 6×500 m",r:150},
- {t:"C",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:165},
- {t:"C",ef:75,q:"Côtes 7×500 m",r:180},
- {t:"A",ef:60,q:"Fartlek 8×1' vif / 1' trot",r:90,n:"Semaine de Noël"},
- {t:"C",ef:80,q:"3×2 000 m allure semi, r. 2'",r:180},
- {t:"C",ef:80,q:"Côtes 8×500 m",r:195},
- {t:"C",ef:80,q:"6×1 000 m allure 10 km, r. 1'30",r:210,n:"Dernière sortie longue avant le 35 km"},
- {t:"A",ef:60,q:"Côtes souples 5×500 m",r:90},
+ {t:"C",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150},
+ {t:"C",ef:75,q:"Côtes 7×500 m",r:165,n:"Semaine de Noël"},
+ {t:"C",ef:80,q:"3×2 000 m allure semi, r. 2'",r:180,n:"Sortie du 2 janvier"},
+ {t:"A",ef:60,q:"Fartlek 8×1' vif / 1' trot",r:90},
+ {t:"C",ef:80,q:"Côtes 8×500 m",r:210,n:"Dernière sortie longue avant le 35 km"},
+ {t:"C",ef:75,q:"6×1 000 m allure 10 km, r. 1'30",r:150,n:"Mini-affûtage : volume réduit"},
  {t:"R",race:"35 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",n:"Course de préparation : tester allure et ravito"},
  {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 35 km"},
  {t:"C",ef:85,q:"Côtes 9×500 m",r:180},
@@ -316,7 +314,7 @@ const W=[
  {t:"R",race:"74 km",final:true,mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"EF 30'",thu:"15' décrassage + 4 lignes droites",n:"Course le vendredi. Samedi et dimanche : repos"}
 ];
 const LBL={C:"Charge",A:"Allégée",R:"Course",Rc:"Récup",T:"Affûtage"};
-const START=new Date(2026,10,30);
+const START=new Date(2026,11,14);
 const DAY=864e5;
 const fmtH=m=>{const h=Math.floor(m/60),mm=m%60;return h?h+" h"+(mm?" "+String(mm).padStart(2,"0"):""):mm+" min"};
 const fmtD=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
@@ -375,10 +373,18 @@ function slotInfo(w,src){
 // Modifications de l'utilisateur : ordre des jours (échanges) et durées (EF ou sortie longue), par semaine
 const DAYS=["mon","tue","wed","thu","sat"],DLBL={mon:"lun.",tue:"mar.",wed:"mer.",thu:"jeu.",sat:"sam."};
 const WEEK=[["LUN",0],["MAR",1],["MER",2],["JEU",3],["VEN",null],["SAM",4],["DIM",null]];
-const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1"};
+const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1",plan:"prepa74-plan"};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 let order=load(K.order,{}),mods=load(K.mods,{}),updatedAt=+load(K.at,0);
 function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
+// Le plan démarre désormais le 14 déc. (2 semaines de moins) : les modifications de l'ancienne numérotation sont recalées.
+const PLAN=2;
+function migrate(d){
+  if((d.plan||1)>=PLAN)return d;
+  const shift=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>+k>=8).map(([k,v])=>[String(+k-2),v]));
+  return {...d,plan:PLAN,order:shift(d.order),mods:shift(d.mods)};
+}
+if(+load(K.plan,1)<PLAN){const m=migrate({plan:1,order,mods});order=m.order;mods=m.mods;store();try{localStorage.setItem(K.plan,String(PLAN))}catch(e){}}
 const ord=i=>order[i]||DAYS;
 function effSlot(w,i,src){
   const b=slotInfo(w,src),m=mods[i]?.[src];
@@ -418,7 +424,7 @@ function renderWeek(){
   const nx=W.map((x,k)=>x.t==="R"?{k,d:raceDate(k)}:null).find(x=>x&&x.d>=today);
   $("wk-next").textContent=nx?`${W[nx.k].race} dans ${Math.round((nx.d-today)/DAY)} j`:"";
   const b=$("wk-banner");
-  if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 30 novembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
+  if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 14 décembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
   else b.hidden=true;
   const o=ord(i);
   $("days").innerHTML=WEEK.map(([lbl,pos],k)=>{
@@ -635,8 +641,8 @@ function GistSync({app,getLocal,onRemote,onStatus}){
 let lastSync=null;
 const sync=GistSync({
   app:"prepa74",
-  getLocal:()=>({app:"prepa74",updatedAt,order,mods}),
-  onRemote:d=>{order=d.order||{};mods=d.mods||{};updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
+  getLocal:()=>({app:"prepa74",plan:PLAN,updatedAt,order,mods}),
+  onRemote:d=>{d=migrate(d);order=d.order||{};mods=d.mods||{};updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
   onStatus:showSync
 });
 function showSync(s){
