@@ -186,7 +186,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
   <p class="banner" id="wk-banner" hidden></p>
   <ol class="days" id="days"></ol>
   <p class="note-box" id="wk-note" hidden></p>
-  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Pour échanger deux séances de la semaine, touche ⇄ sur l'une puis sur l'autre (ou glisse-la sur ordinateur). Balaye vers la gauche ou la droite pour changer de semaine.</p>
+  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Pour échanger deux jours de la semaine, repos compris, touche ⇄ sur l'un puis sur l'autre (ou glisse-la sur ordinateur). Balaye vers la gauche ou la droite pour changer de semaine.</p>
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
@@ -354,6 +354,7 @@ const raceInfo=w=>({kind:"Course",what:w.race,race:true,fixed:true,detail:D.race
 // Séance prévue au plan. long / ef = durée en minutes quand elle est modifiable telle quelle.
 function slotInfo(w,src){
   const c=cells(w);
+  if(src==="fri"||src==="sun")return w.final&&src==="fri"?raceInfo(w):{kind:"Repos",what:"Repos",rest:true,detail:D.rest};
   if(src==="sat"){
     if(w.t==="R")return w.final?{...REST,what:"Repos, lendemain de course"}:raceInfo(w);
     if(c.sat)return {kind:"Sortie de récupération",what:c.sat,detail:D.recup};
@@ -371,8 +372,8 @@ function slotInfo(w,src){
 }
 
 // Modifications de l'utilisateur : ordre des jours (échanges) et durées (EF ou sortie longue), par semaine
-const DAYS=["mon","tue","wed","thu","sat"],DLBL={mon:"lun.",tue:"mar.",wed:"mer.",thu:"jeu.",sat:"sam."};
-const WEEK=[["LUN",0],["MAR",1],["MER",2],["JEU",3],["VEN",null],["SAM",4],["DIM",null]];
+const DAYS=["mon","tue","wed","thu","fri","sat","sun"],DLBL={mon:"lun.",tue:"mar.",wed:"mer.",thu:"jeu.",fri:"ven.",sat:"sam.",sun:"dim."};
+const WEEK=[["LUN",0],["MAR",1],["MER",2],["JEU",3],["VEN",4],["SAM",5],["DIM",6]];
 const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1",plan:"prepa74-plan"};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 let order=load(K.order,{}),mods=load(K.mods,{}),updatedAt=+load(K.at,0);
@@ -385,6 +386,9 @@ function migrate(d){
   return {...d,plan:PLAN,order:shift(d.order),mods:shift(d.mods)};
 }
 if(+load(K.plan,1)<PLAN){const m=migrate({plan:1,order,mods});order=m.order;mods=m.mods;store();try{localStorage.setItem(K.plan,String(PLAN))}catch(e){}}
+// Les échanges enregistrés avant l'ajout des jours de repos portaient sur 5 jours : vendredi et dimanche restent à leur place.
+const norm7=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,v.length===5?[v[0],v[1],v[2],v[3],"fri",v[4],"sun"]:v]));
+order=norm7(order);store();
 const ord=i=>order[i]||DAYS;
 function effSlot(w,i,src){
   const b=slotInfo(w,src),m=mods[i]?.[src];
@@ -429,13 +433,11 @@ function renderWeek(){
   const o=ord(i);
   $("days").innerHTML=WEEK.map(([lbl,pos],k)=>{
     const date=new Date(m.getTime()+k*DAY);
-    let s,src=null;
-    if(pos===null)s=w.final&&k===4?raceInfo(w):REST;
-    else{src=o[pos];s=effSlot(w,i,src)}
-    const moved=pos!==null&&src!==DAYS[pos];
+    const src=o[pos],s=effSlot(w,i,src);
+    const moved=src!==DAYS[pos];
     const isToday=date.getTime()===today.getTime();
     const id=i+"-"+k,isOpen=open.has(id)&&s.detail;
-    const canMove=pos!==null&&!s.fixed;
+    const canMove=!s.fixed;
     const cls=["day",s.rest?"rest":"",s.race?"race":"",isToday?"today":"",picked!==null&&picked===pos?"picked":"",picked!==null&&canMove&&picked!==pos?"target":""].filter(Boolean).join(" ");
     return `<li class="${cls}" data-p="${pos??""}" data-k="${k}"${canMove?' draggable="true"':""}>
       <div class="d-date"><b>${lbl}</b><span>${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}</div>
@@ -642,7 +644,7 @@ let lastSync=null;
 const sync=GistSync({
   app:"prepa74",
   getLocal:()=>({app:"prepa74",plan:PLAN,updatedAt,order,mods}),
-  onRemote:d=>{d=migrate(d);order=d.order||{};mods=d.mods||{};updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
+  onRemote:d=>{d=migrate(d);order=norm7(d.order);mods=d.mods||{};updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
   onStatus:showSync
 });
 function showSync(s){
