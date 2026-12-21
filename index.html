@@ -69,9 +69,9 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .top-meta{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center;font-size:.8rem;color:var(--muted)}
 .banner{margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--pine-soft);color:var(--pine);font-size:.88rem}
 .days{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 10px 16px 16px;transition:background .12s}
+.day{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 10px 16px 16px;transition:background .12s}
 .day.rest{background:transparent;border-style:dashed;padding-block:8px;align-items:center}
-.days:not(.swapping) .day.rest{display:none}
+.days .day.rest{display:none}
 .rest-line{margin:10px 2px 0;font-size:.95rem;color:var(--muted)}
 .rest-line b{color:var(--ink);font-weight:600}
 .day.rest .d-kind{display:none}
@@ -197,7 +197,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
   <ol class="days" id="days"></ol>
   <p class="rest-line" id="wk-rest" hidden></p>
   <p class="note-box" id="wk-note" hidden></p>
-  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Pour échanger deux jours de la semaine, touche ⇄ sur l'un puis sur l'autre : les jours de repos s'affichent pendant l'échange (ou glisse-la sur ordinateur). Balaye vers la gauche ou la droite pour changer de semaine.</p>
+  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Les séances sont numérotées S1, S2… dans l'ordre de la semaine. Balaye vers la gauche ou la droite pour changer de semaine.</p>
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
@@ -447,6 +447,7 @@ function renderWeek(){
   if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 28 décembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
   else b.hidden=true;
   const o=ord(i);
+  let num=0;
   $("days").innerHTML=WEEK.map(([lbl,pos],k)=>{
     const date=new Date(m.getTime()+k*DAY);
     const src=o[pos],s=effSlot(w,i,src);
@@ -454,10 +455,11 @@ function renderWeek(){
     const isToday=date.getTime()===today.getTime();
     const id=i+"-"+k,isOpen=open.has(id)&&s.detail;
     const canMove=!s.fixed;
-    const cls=["day",s.rest?"rest":"",s.race?"race":"",isToday?"today":"",picked!==null&&picked===pos?"picked":"",picked!==null&&canMove&&picked!==pos?"target":""].filter(Boolean).join(" ");
-    return `<li class="${cls}" data-p="${pos??""}" data-k="${k}"${canMove?' draggable="true"':""}>
+    const n=s.rest?0:++num;
+    const cls=["day",s.rest?"rest":"",s.race?"race":"",picked!==null&&picked===pos?"picked":"",picked!==null&&canMove&&picked!==pos?"target":""].filter(Boolean).join(" ");
+    return `<li class="${cls}" data-p="${pos??""}" data-k="${k}">
       <div class="d-main">
-        <div class="d-top"><b class="d-day">${lbl}</b><span class="d-dt">${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}<span class="d-kind">${s.kind}</span></div>
+        <div class="d-top"><b class="d-day">S${n}</b><span class="d-kind">${s.kind}</span></div>
         <button type="button" class="d-head"${s.detail?` aria-expanded="${!!isOpen}"`:" disabled"}>
           <span class="d-what">${s.what}</span>
           ${s.was?`<span class="was">✎ ${s.was}</span>`:""}
@@ -465,13 +467,11 @@ function renderWeek(){
         </button>
         ${isOpen?`<ul class="d-more">${s.detail.map(x=>`<li>${x}</li>`).join("")}</ul>${canMove?editor(id,s):""}`:""}
       </div>
-      ${canMove?`<button type="button" class="swap" aria-label="Échanger la séance du ${lbl.toLowerCase()}" aria-pressed="${picked===pos}">⇄</button>`:"<span></span>"}
+      
     </li>`;
   }).join("");
   $("days").classList.toggle("swapping",picked!==null);
-  // Jours de repos masqués (ils réapparaissent pendant un échange) : résumés en une ligne
-  const rests=WEEK.map(([lbl,pos],k)=>{const s=effSlot(w,i,o[pos]);if(!s.rest||s.fixed)return null;const d=new Date(m.getTime()+k*DAY);return (d.getTime()===today.getTime()?"<b>aujourd'hui</b>":lbl.toLowerCase().replace(/^(\w+)$/,x=>({lun:"lundi",mar:"mardi",mer:"mercredi",jeu:"jeudi",ven:"vendredi",sam:"samedi",dim:"dimanche"})[x]))+" "+fmtD(d)}).filter(Boolean);
-  const rl=$("wk-rest");rl.hidden=!rests.length||picked!==null;rl.innerHTML="Repos "+rests.join(rests.length>1?", ":"").replace(/, ([^,]*)$/," et $1")+"<br>Pour déplacer un repos, touche ⇄ sur une séance.";
+  $("wk-rest").hidden=true;
   const nb=$("wk-note");nb.hidden=!w.n;nb.textContent=w.n||"";
 }
 
