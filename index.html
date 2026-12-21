@@ -284,7 +284,7 @@ const PHASES=[
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
 const W=[
- {t:"C",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150,n:"Sortie du 2 janvier"},
+ {t:"C",ef:75,q:"2×12' allure semi, r. 3'",r:150,n:"Sortie du 2 janvier"},
  {t:"C",ef:75,q:"VMA : 2×(8×30\"/30\"), r. 3'",r:165},
  {t:"C",ef:80,q:"3×2 000 m allure semi, r. 2'",r:180,n:"Dernière sortie longue avant le 35 km"},
  {t:"A",ef:60,q:"Côtes 6×500 m",r:90,n:"Semaine allégée avant le 35 km : trois séances de course"},
@@ -477,7 +477,7 @@ function renderPlan(){
 }
 
 function renderLib(){
-  const L=[["Vélo + renfo · lundi",D.bike],["Côtes · 500 m à 8 %, en semaine allégée",D.hills],["Fractionné · allure semi et 10 km",D.intervals.concat(["Progression : 5×1 000 m → 6×1 000 m → 4×2 000 m → 3×3 000 m → 2×5 000 m → 3×4 000 m."])],["Fractionné · VMA",D.vma],["Week-end choc",D.choc],["Endurance fondamentale (EF) · mercredi et jeudi",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
+  const L=[["Vélo + renfo · lundi",D.bike],["Côtes · 500 m à 8 %, en semaine allégée",D.hills],["Fractionné · allure semi et 10 km",D.intervals.concat(["Progression : 2×12' → 3×2 000 m → 6×1 000 m → 4×2 000 m → 3×3 000 m → 2×5 000 m → 3×4 000 m."])],["Fractionné · VMA",D.vma],["Week-end choc",D.choc],["Endurance fondamentale (EF) · mercredi et jeudi",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
   $("lib").innerHTML=L.map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 }
 
