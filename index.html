@@ -69,8 +69,11 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .top-meta{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center;font-size:.8rem;color:var(--muted)}
 .banner{margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--pine-soft);color:var(--pine);font-size:.88rem}
 .days{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 10px 14px 14px;transition:background .12s}
+.day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 10px 16px 16px;transition:background .12s}
 .day.rest{background:transparent;border-style:dashed;padding-block:8px;align-items:center}
+.days:not(.swapping) .day.rest{display:none}
+.rest-line{margin:10px 2px 0;font-size:.95rem;color:var(--muted)}
+.rest-line b{color:var(--ink);font-weight:600}
 .day.rest .d-kind{display:none}
 .day.rest .d-top{margin:0}
 .day.rest .d-what{font-size:1.02rem;font-weight:400;color:var(--muted)}
@@ -84,17 +87,14 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .d-date b{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.04em;line-height:1.1}
 .d-date span{font-family:var(--f-mono);font-size:.66rem;color:var(--muted)}
 .today .d-date b,.today .d-day{color:var(--pine)}
-.d-kind::before{content:"· "}
 .d-main{display:grid;min-width:0}
 .d-head{display:grid;gap:2px;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer}
 .d-head:disabled{cursor:default}
-.d-top{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;min-width:0;white-space:nowrap}
-.d-top>*{flex:none}
-.d-top .d-kind{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em}
-.d-day{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.04em;line-height:1}
-.d-dt{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
-.d-kind{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.d-what{font-weight:600;font-size:1.32rem;line-height:1.28;overflow-wrap:anywhere}
+.d-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;margin-bottom:6px;min-width:0}
+.d-day{font-family:var(--f-display);font-size:1.35rem;letter-spacing:.04em;line-height:1}
+.d-dt{font-family:var(--f-mono);font-size:.84rem;color:var(--muted)}
+.d-kind{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.d-what{font-weight:600;font-size:1.55rem;line-height:1.25;overflow-wrap:anywhere}
 .race .d-what{font-family:var(--f-display);font-size:1.8rem;color:var(--race);line-height:1.1}
 .rest .d-what{font-weight:400;color:var(--muted);font-size:.92rem}
 .from{font-family:var(--f-mono);font-size:.76rem;color:var(--pine)}
@@ -195,8 +195,9 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
   </header>
   <p class="banner" id="wk-banner" hidden></p>
   <ol class="days" id="days"></ol>
+  <p class="rest-line" id="wk-rest" hidden></p>
   <p class="note-box" id="wk-note" hidden></p>
-  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Pour échanger deux jours de la semaine, repos compris, touche ⇄ sur l'un puis sur l'autre (ou glisse-la sur ordinateur). Balaye vers la gauche ou la droite pour changer de semaine.</p>
+  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Pour échanger deux jours de la semaine, touche ⇄ sur l'un puis sur l'autre : les jours de repos s'affichent pendant l'échange (ou glisse-la sur ordinateur). Balaye vers la gauche ou la droite pour changer de semaine.</p>
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
@@ -468,6 +469,9 @@ function renderWeek(){
     </li>`;
   }).join("");
   $("days").classList.toggle("swapping",picked!==null);
+  // Jours de repos masqués (ils réapparaissent pendant un échange) : résumés en une ligne
+  const rests=WEEK.map(([lbl,pos],k)=>{const s=effSlot(w,i,o[pos]);if(!s.rest||s.fixed)return null;const d=new Date(m.getTime()+k*DAY);return (d.getTime()===today.getTime()?"<b>aujourd'hui</b>":lbl.toLowerCase().replace(/^(\w+)$/,x=>({lun:"lundi",mar:"mardi",mer:"mercredi",jeu:"jeudi",ven:"vendredi",sam:"samedi",dim:"dimanche"})[x]))+" "+fmtD(d)}).filter(Boolean);
+  const rl=$("wk-rest");rl.hidden=!rests.length||picked!==null;rl.innerHTML="Repos "+rests.join(rests.length>1?", ":"").replace(/, ([^,]*)$/," et $1")+"<br>Pour déplacer un repos, touche ⇄ sur une séance.";
   const nb=$("wk-note");nb.hidden=!w.n;nb.textContent=w.n||"";
 }
 
