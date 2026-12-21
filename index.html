@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6b4f">
-<meta name="description" content="Plan d'entraînement de 29 semaines vers le trail de 74 km du 2 juillet 2027.">
+<meta name="description" content="Plan d'entraînement de 27 semaines vers le trail de 74 km du 2 juillet 2027.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 29 semaines, « Infos » regroupe courses, profil, allures, contenu des séances et synchronisation. */
+/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 27 semaines, « Infos » regroupe courses, profil, allures, contenu des séances et synchronisation. */
 :root{
   --bg:#f3f5f2; --surface:#ffffff; --ink:#1b2420; --muted:#5d6b64; --line:#d8ded9;
   --pine:#2f6b4f; --pine-soft:#e2eee7; --light:#e9edf3; --light-ink:#45607f;
@@ -190,18 +190,19 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
-  <div class="page-h"><span class="eyebrow">29 semaines · 14 déc. 2026 → 2 juil. 2027</span><h1>Le plan</h1><p>Touche une semaine pour l'ouvrir.</p></div>
+  <div class="page-h"><span class="eyebrow">27 semaines · 28 déc. 2026 → 2 juil. 2027</span><h1>Le plan</h1><p>Touche une semaine pour l'ouvrir.</p></div>
   <div id="plan-list"></div>
 </section>
 
 <section id="v-info" class="view" aria-label="Infos" hidden>
-  <div class="page-h"><span class="eyebrow">Prépa Trail 74 km 2027</span><h1>Infos</h1><p>Cycles de 3 semaines de charge et 1 allégée. Quatre séances de course par semaine et un jour vélo + renfo. Repos le vendredi et le dimanche.</p></div>
+  <div class="page-h"><span class="eyebrow">Prépa Trail 74 km 2027</span><h1>Infos</h1><p>Cycles de 3 semaines de charge et 1 allégée. En charge : quatre séances de course et un jour vélo + renfo. En semaine allégée : trois séances de course, dont les côtes. Repos le vendredi et le dimanche, sauf pendant les deux week-ends chocs.</p></div>
 
   <div class="sec"><h2>Courses</h2>
     <div class="races">
-      <div class="race-row"><span class="km">35 km</span><span class="when">Sam. 30 janvier 2027<br><span class="dim">Course préparatoire</span></span><span class="gap">S7</span></div>
-      <div class="race-row"><span class="km">50 km</span><span class="when">Sam. 27 mars 2027<br><span class="dim">8 sem. après le 35 · 14 sem. avant le 74</span></span><span class="gap">S15</span></div>
-      <div class="race-row final"><span class="km">74 km</span><span class="when">Ven. 2 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">S29</span></div>
+      <div class="race-row"><span class="km">35 km</span><span class="when">Sam. 30 janvier 2027<br><span class="dim">Course préparatoire</span></span><span class="gap">S5</span></div>
+      <div class="race-row"><span class="km">50 km</span><span class="when">Sam. 27 mars 2027<br><span class="dim">Week-end choc · EF 1 h 15 le dimanche</span></span><span class="gap">S13</span></div>
+      <div class="race-row"><span class="km">30 km</span><span class="when">Dim. 30 mai 2027 · Verneuil<br><span class="dim">Week-end choc · 850 m D+ · 5 sem. avant le 74</span></span><span class="gap">S22</span></div>
+      <div class="race-row final"><span class="km">74 km</span><span class="when">Ven. 2 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">S27</span></div>
     </div>
   </div>
 
@@ -213,24 +214,24 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
       <span><i class="sw" style="background:var(--taper)"></i>Affûtage</span>
       <span><i class="sw" style="background:var(--race)"></i>Course</span>
     </div>
-    <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 29 semaines, de 2 h 30 mi-décembre à 6 h fin mai, avec les courses de 35, 50 et 74 km"></svg></div>
+    <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 27 semaines, de 2 h 30 début janvier à 6 h le 22 mai, avec les courses de 35, 50, 30 (Verneuil) et 74 km"></svg></div>
   </div>
 
   <div class="sec"><h2>Semaine type</h2>
     <div class="tdays">
       <div class="tday"><b>LUN</b><span>Vélo 1 h + renfo 30'</span></div>
-      <div class="tday key"><b>MAR</b><span>Qualité : côtes ou fractionné</span></div>
+      <div class="tday key"><b>MAR</b><span>Fractionné ; côtes en semaine allégée</span></div>
       <div class="tday key"><b>MER</b><span>EF 1 h</span></div>
-      <div class="tday key"><b>JEU</b><span>EF, de 1 h 15 à 1 h 45</span></div>
+      <div class="tday key"><b>JEU</b><span>EF, de 1 h 15 à 1 h 45 ; repos en semaine allégée</span></div>
       <div class="tday off"><b>VEN</b><span>Repos</span></div>
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
-      <div class="tday off"><b>DIM</b><span>Repos</span></div>
+      <div class="tday off"><b>DIM</b><span>Repos, sauf week-end choc</span></div>
     </div>
-    <p class="txt">Côtes et fractionné long alternent d'une semaine à l'autre. En semaine allégée, la sortie longue ne dépasse pas 1 h 30. Si le 35 ou le 50 km tombe un dimanche, décale le week-end d'un jour.</p>
+    <p class="txt">Le fractionné varie les intensités : allure 10 km, allure semi et VMA. Les côtes ne se font qu'en semaine allégée, qui compte trois séances de course : côtes, EF et sortie longue de 1 h 30 au maximum. Week-ends chocs : 27–28 mars (50 km + EF 1 h 15) et 29–30 mai (fartlek + footing, puis Verneuil).</p>
   </div>
 
   <div class="sec"><h2>Allures</h2>
-    <p class="txt">EF : 65–75 % FCmax, aisance respiratoire totale. Allure semi : 85–88 % FCmax. Allure 10 km : 88–92 % FCmax. Allure 74 km : environ 70 % FCmax.</p>
+    <p class="txt">EF : 65–75 % FCmax, aisance respiratoire totale. Allure semi : 85–88 % FCmax. Allure 10 km : 88–92 % FCmax. Allure 74 km : environ 70 % FCmax. VMA : 95–100 % de ta VMA, l'allure que tu tiens 6 minutes.</p>
   </div>
 
   <div class="sec"><h2>Contenu des séances</h2><div class="lib" id="lib"></div></div>
@@ -276,50 +277,50 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 
 <script>
 const PHASES=[
- {from:1,to:8,name:"Vers le 35 km",sub:"14 déc. → 7 févr.",txt:"Installer le rythme 3 + 1 et l'aérobie. Sortie longue de 2 h 30 à 3 h 30, premiers blocs à allure 10 km et semi. Course le 30 janvier, puis récupération."},
- {from:9,to:16,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, blocs de 2 000 à 3 000 m entre allure semi et 10 km. Course le 27 mars, puis récupération."},
- {from:17,to:26,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Sorties longues de 4 h 30 à 6 h (sem. 23), puis 5 h en semaine 25. Blocs jusqu'à 2×5 000 m à allure semi."},
- {from:27,to:29,name:"Affûtage",sub:"14 juin → 2 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le vendredi 2 juillet."}
+ {from:1,to:6,name:"Vers le 35 km",sub:"28 déc. → 7 févr.",txt:"Installer le rythme 3 + 1. Sortie longue de 2 h 30 à 3 h, fractionné à allure 10 km, semi et VMA. Course le 30 janvier, puis récupération."},
+ {from:7,to:14,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, blocs jusqu'à 3×3 000 m. Week-end choc les 27 et 28 mars : 50 km puis EF 1 h 15."},
+ {from:15,to:24,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Sorties longues de 3 h 30 à 6 h (22 mai). Week-end choc les 29 et 30 mai avec le trail de Verneuil, puis dernière sortie longue de 4 h."},
+ {from:25,to:27,name:"Affûtage",sub:"14 juin → 2 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le vendredi 2 juillet."}
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
 const W=[
- {t:"C",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150},
- {t:"C",ef:75,q:"Côtes 7×500 m",r:165,n:"Semaine de Noël"},
- {t:"C",ef:80,q:"3×2 000 m allure semi, r. 2'",r:180,n:"Sortie du 2 janvier"},
- {t:"A",ef:60,q:"Fartlek 8×1' vif / 1' trot",r:90},
- {t:"C",ef:80,q:"Côtes 8×500 m",r:210,n:"Dernière sortie longue avant le 35 km"},
- {t:"C",ef:75,q:"6×1 000 m allure 10 km, r. 1'30",r:150,n:"Mini-affûtage : volume réduit"},
+ {t:"C",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150,n:"Sortie du 2 janvier"},
+ {t:"C",ef:75,q:"VMA : 2×(8×30\"/30\"), r. 3'",r:165},
+ {t:"C",ef:80,q:"3×2 000 m allure semi, r. 2'",r:180,n:"Dernière sortie longue avant le 35 km"},
+ {t:"A",ef:60,q:"Côtes 6×500 m",r:90,n:"Semaine allégée avant le 35 km : trois séances de course"},
  {t:"R",race:"35 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",n:"Course de préparation : tester allure et ravito"},
  {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 35 km"},
- {t:"C",ef:85,q:"Côtes 9×500 m",r:180},
- {t:"C",ef:85,q:"4×2 000 m entre allure semi et 10 km, r. 2'",r:210},
- {t:"C",ef:85,q:"Côtes 10×500 m",r:240},
- {t:"A",ef:60,q:"Fartlek 10×1' vif / 1' trot",r:90},
+ {t:"C",ef:80,q:"6×1 000 m allure 10 km, r. 1'30",r:180,n:"Reprise"},
+ {t:"C",ef:85,q:"VMA : 10×400 m, r. 1'",r:210},
+ {t:"C",ef:85,q:"4×2 000 m entre allure semi et 10 km, r. 2'",r:240},
+ {t:"A",ef:60,q:"Côtes 8×500 m",r:90},
  {t:"C",ef:90,q:"3×3 000 m allure semi, r. 2'30",r:255,n:"Dernière sortie longue avant le 50 km"},
- {t:"C",ef:80,q:"Côtes 8×500 m",r:150,n:"Mini-affûtage : volume réduit"},
- {t:"R",race:"50 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",n:"Répétition du 74 km : allure, ravito, matériel"},
- {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 50 km"},
- {t:"C",ef:95,q:"Côtes 10×500 m",r:180,n:"Reprise"},
- {t:"C",ef:95,q:"2×5 000 m allure semi, r. 3'",r:240},
- {t:"C",ef:95,q:"Côtes 12×500 m",r:270},
- {t:"A",ef:60,q:"Côtes souples 6×500 m",r:90},
- {t:"C",ef:100,q:"4×2 000 m allure 10 km, r. 2'",r:270},
- {t:"C",ef:100,q:"Côtes 12×500 m",r:300,n:"Dernière heure à allure 74 km"},
- {t:"C",ef:100,q:"3×4 000 m allure semi, r. 3'",r:360,n:"Pic : 6 h en conditions de course"},
- {t:"A",ef:65,q:"Fartlek 10×1' vif / 1' trot",r:90},
- {t:"C",ef:105,q:"Côtes 10×500 m + 15' allure semi",r:300,n:"5 h, dernière heure à allure 74 km"},
- {t:"C",ef:105,q:"2×5 000 m allure semi, r. 3'",r:240,n:"Dernière sortie longue"},
- {t:"T",ef:75,q:"Côtes 8×500 m",r:150,n:"Volume −30 %"},
+ {t:"C",ef:80,q:"VMA : 8×400 m, r. 1'",r:150,n:"Mini-affûtage : volume réduit"},
+ {t:"R",race:"50 km",choc:true,mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",sun:"EF 1 h 15",n:"Week-end choc : 50 km samedi, EF 1 h 15 dimanche sur jambes fatiguées. Répétition du 74 km : allure, ravito, matériel"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du week-end choc"},
+ {t:"C",ef:95,q:"2×5 000 m allure semi, r. 3'",r:210,n:"Reprise"},
+ {t:"C",ef:95,q:"VMA : 6×3', r. 1'30",r:240},
+ {t:"C",ef:95,q:"4×2 000 m allure 10 km, r. 2'",r:270},
+ {t:"A",ef:60,q:"Côtes 10×500 m",r:90},
+ {t:"C",ef:100,q:"3×4 000 m allure semi, r. 3'",r:300,n:"5 h, dernière heure à allure 74 km"},
+ {t:"C",ef:100,q:"VMA : 10×1', r. 1'",r:360,n:"Pic : 6 h en conditions de course"},
+ {t:"A",ef:60,q:"Côtes 12×500 m",r:90,n:"Semaine allégée avant le week-end choc"},
+ {t:"R",race:"Verneuil 30 km",raceDay:"sun",choc:true,tue:"5×1 000 m allure 10 km, r. 1'30",wed:"EF 1 h",thu:"EF 1 h",sat:"Fartlek 1 h le matin + footing 45' l'après-midi",n:"Week-end choc : fartlek et footing samedi, Verneuil (30 km, 850 m D+) dimanche, en mode entraînement"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 1 h",sat:"Sortie 2 h souple",n:"Assimilation du week-end choc : début de semaine souple"},
+ {t:"C",ef:100,q:"3×3 000 m allure semi, r. 2'30",r:240,n:"Dernière sortie longue, dernière heure à allure 74 km"},
+ {t:"T",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150,n:"Volume −30 %"},
  {t:"T",ef:60,q:"4×1 000 m allure 10 km, r. 1'30",r:90,n:"Volume −50 %"},
- {t:"R",race:"74 km",final:true,mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"EF 30'",thu:"15' décrassage + 4 lignes droites",n:"Course le vendredi. Samedi et dimanche : repos"}
+ {t:"R",race:"74 km",final:true,raceDay:"fri",mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"EF 30'",thu:"15' décrassage + 4 lignes droites",n:"Course le vendredi. Samedi et dimanche : repos"}
 ];
 const LBL={C:"Charge",A:"Allégée",R:"Course",Rc:"Récup",T:"Affûtage"};
-const START=new Date(2026,11,14);
+const lbl=w=>w.choc?"Week-end choc":LBL[w.t];
+const rday=w=>w.t==="R"?(w.raceDay||"sat"):null;
+const START=new Date(2026,11,28);
 const DAY=864e5;
 const fmtH=m=>{const h=Math.floor(m/60),mm=m%60;return h?h+" h"+(mm?" "+String(mm).padStart(2,"0"):""):mm+" min"};
 const fmtD=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
 const monday=i=>new Date(START.getTime()+i*7*DAY);
-const raceDate=i=>W[i].final?new Date(2027,6,2):new Date(monday(i).getTime()+5*DAY);
+const raceDate=i=>new Date(monday(i).getTime()+DAYS.indexOf(rday(W[i]))*DAY);
 const minsOf=t=>{const h=/(\d+) h(?: (\d+))?/.exec(t);if(h)return +h[1]*60+(+h[2]||0);const m=/(\d+)'/.exec(t);return m?+m[1]:null};
 const $=id=>document.getElementById(id);
 
@@ -329,6 +330,8 @@ const D={
  hills:["Échauffement 20' en EF + 4 gammes (montées de genoux, talons-fesses, foulées bondissantes).","Côte de 500 m à 8 % : montée à allure 10 km (≈ 2'30–3'), buste droit, petits pas.","Descente en trottinant = récupération. Retour au calme 10'.","Avec 500 m D+ sur le 74 km, les côtes servent surtout à la force et à l'économie de course."],
  intervals:["Échauffement 20' + 3 accélérations progressives.","Blocs sur terrain plat et roulant : allure semi ≈ 85–88 % FCmax, allure 10 km ≈ 88–92 % FCmax.","Récupération en trot entre les blocs (1'30 à 3'). Retour au calme 10'."],
  fartlek:["Échauffement 15' en EF.","Alterner 1' vif (allure 10 km) et 1' de trot.","Retour au calme 10'."],
+ vma:["Échauffement 20' + 3 accélérations progressives.","Fractions courtes à 95–100 % de VMA (≈ allure 3 000 à 5 000 m), récupération en trot.","Même sur un trail long, la VMA compte : la VO2max est liée à la performance. Elle alterne avec le seuil et l'allure 10 km pour varier les intensités.","Retour au calme 10'."],
+ choc:["Principe : cumuler sur deux jours un gros volume pour créer une surcharge, puis récupérer quelques jours pour profiter de la surcompensation.","27–28 mars : 50 km le samedi, EF 1 h 15 le dimanche sur jambes fatiguées.","29–30 mai : fartlek 1 h le matin (10×1' vif / 1' trot) et footing 45' souple l'après-midi, puis Verneuil (30 km, 850 m D+) le dimanche.","Verneuil se court en mode entraînement : allure maîtrisée, marche dans les côtes raides, ravito et matériel du 74 km.","La semaine suivante commence souple, sans séance de qualité."],
  activation:["EF avec quelques blocs courts à allure semi, récupération 1'30 en trot.","Objectif : garder du rythme en restant frais."],
  shake:["15' très souple, puis 4 lignes droites de 80 m pour garder les jambes vives."],
  ef:["Allure 65–75 % FCmax, aisance respiratoire totale : tu peux parler.","Le mercredi, lendemain de la qualité, elle sert à récupérer.","Terrain plat ou vallonné, sans regarder la montre."],
@@ -345,8 +348,9 @@ function cells(w){
     mon:w.mon??(easy?"Vélo 45' + mobilité / gainage 20'":"Vélo 1 h + renfo 30'"),
     tue:w.tue??w.q,
     wed:w.wed??(easy?"EF 45'":"EF 1 h"),
-    thu:w.thu??("EF "+fmtH(w.ef)),
-    sat:w.sat
+    thu:w.thu??(w.t==="A"?"Repos":"EF "+fmtH(w.ef)),
+    sat:w.sat,
+    sun:w.sun
   };
 }
 const REST={kind:"Repos",what:"Repos",rest:true,fixed:true};
@@ -354,10 +358,11 @@ const raceInfo=w=>({kind:"Course",what:w.race,race:true,fixed:true,detail:D.race
 // Séance prévue au plan. long / ef = durée en minutes quand elle est modifiable telle quelle.
 function slotInfo(w,src){
   const c=cells(w);
-  if(src==="fri"||src==="sun")return w.final&&src==="fri"?raceInfo(w):{kind:"Repos",what:"Repos",rest:true,detail:D.rest};
+  if(src===rday(w))return raceInfo(w);
+  if((src==="fri"||src==="sun")&&!c[src])return {kind:"Repos",what:"Repos",rest:true,detail:D.rest};
   if(src==="sat"){
-    if(w.t==="R")return w.final?{...REST,what:"Repos, lendemain de course"}:raceInfo(w);
-    if(c.sat)return {kind:"Sortie de récupération",what:c.sat,detail:D.recup};
+    if(w.final)return {...REST,what:"Repos, lendemain de course"};
+    if(c.sat)return w.choc?{kind:"Week-end choc · samedi",what:c.sat,detail:D.choc}:{kind:"Sortie de récupération",what:c.sat,detail:D.recup};
     return {kind:"Sortie longue",what:fmtH(w.r),detail:w.t==="A"?D.light:D.long,long:w.r};
   }
   const what=c[src];
@@ -366,6 +371,7 @@ function slotInfo(w,src){
   if(src==="mon")return {kind:"Vélo + renfo",what,detail:D.bike};
   if(/décrassage/.test(what))return {kind:"Décrassage",what,detail:D.shake};
   if(/Côtes/.test(what))return {kind:"Qualité · côtes",what,detail:D.hills};
+  if(/^VMA/.test(what))return {kind:"Qualité · VMA",what:what.replace(/^VMA : /,""),detail:D.vma};
   if(/Fartlek/.test(what))return {kind:"Qualité · fartlek",what,detail:D.fartlek};
   if(/dont/.test(what))return {kind:"Activation",what,detail:D.activation};
   return {kind:"Qualité · fractionné",what,detail:D.intervals};
@@ -379,11 +385,11 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 let order=load(K.order,{}),mods=load(K.mods,{}),updatedAt=+load(K.at,0);
 function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
 // Le plan démarre désormais le 14 déc. (2 semaines de moins) : les modifications de l'ancienne numérotation sont recalées.
-const PLAN=2;
+const PLAN=3;
 function migrate(d){
+  // Plan refait au 28 déc. : les semaines ne correspondent plus, les anciennes modifications sont abandonnées.
   if((d.plan||1)>=PLAN)return d;
-  const shift=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>+k>=8).map(([k,v])=>[String(+k-2),v]));
-  return {...d,plan:PLAN,order:shift(d.order),mods:shift(d.mods)};
+  return {...d,plan:PLAN,order:{},mods:{}};
 }
 if(+load(K.plan,1)<PLAN){const m=migrate({plan:1,order,mods});order=m.order;mods=m.mods;store();try{localStorage.setItem(K.plan,String(PLAN))}catch(e){}}
 // Les échanges enregistrés avant l'ajout des jours de repos portaient sur 5 jours : vendredi et dimanche restent à leur place.
@@ -422,13 +428,13 @@ function renderWeek(){
   $("wk-phase").textContent=phaseOf(i).name;
   $("wk-name").textContent="Semaine "+(i+1);
   $("wk-dates").textContent=fmtD(m)+" → "+fmtD(new Date(m.getTime()+6*DAY));
-  const ch=$("wk-type");ch.className="chip "+w.t;ch.textContent=LBL[w.t];
+  const ch=$("wk-type");ch.className="chip "+w.t;ch.textContent=lbl(w);
   $("prev").disabled=i===0;$("next").disabled=i===W.length-1;
   $("to-now").hidden=i===home;
   const nx=W.map((x,k)=>x.t==="R"?{k,d:raceDate(k)}:null).find(x=>x&&x.d>=today);
   $("wk-next").textContent=nx?`${W[nx.k].race} dans ${Math.round((nx.d-today)/DAY)} j`:"";
   const b=$("wk-banner");
-  if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 14 décembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
+  if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 28 décembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
   else b.hidden=true;
   const o=ord(i);
   $("days").innerHTML=WEEK.map(([lbl,pos],k)=>{
@@ -462,16 +468,16 @@ function renderPlan(){
     for(let n=p.from;n<=p.to;n++){
       const i=n-1,w=W[i],m=monday(i);
       let main;
-      if(w.t==="R")main=w.race+(w.final?" · ven. 2 juil.":" · sam. "+fmtD(raceDate(i)));
+      if(w.t==="R")main=w.race+" · "+DLBL[rday(w)]+" "+fmtD(raceDate(i));
       else{const sat=effSlot(w,i,"sat"),tue=effSlot(w,i,"tue");main=(sat.long!=null?"Sortie "+sat.what:sat.what)+" · "+(tue.ef!=null?"EF "+tue.what:tue.what)}
-      rows+=`<button type="button" class="pw ${w.t}${i===cur?" now":""}" data-i="${i}"><span class="pw-n">S${n}</span><span class="pw-main">${main}</span><span class="pw-d">${fmtD(m)} → ${fmtD(new Date(m.getTime()+6*DAY))}</span><span class="chip ${w.t}">${LBL[w.t]}</span></button>`;
+      rows+=`<button type="button" class="pw ${w.t}${i===cur?" now":""}" data-i="${i}"><span class="pw-n">S${n}</span><span class="pw-main">${main}</span><span class="pw-d">${fmtD(m)} → ${fmtD(new Date(m.getTime()+6*DAY))}</span><span class="chip ${w.t}">${lbl(w)}</span></button>`;
     }
     return `<div class="phase"><span class="eyebrow">Semaines ${p.from}–${p.to} · ${p.sub}</span><h2>${p.name}</h2><p>${p.txt}</p><div class="pw-list">${rows}</div></div>`;
   }).join("");
 }
 
 function renderLib(){
-  const L=[["Vélo + renfo · lundi",D.bike],["Côtes · 500 m à 8 %",D.hills],["Fractionné long · allure semi à 10 km",D.intervals.concat(["Progression : 5×1 000 m → 3×2 000 m → 4×2 000 m → 3×3 000 m → 3×4 000 m → 2×5 000 m."])],["Endurance fondamentale (EF) · mercredi et jeudi",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
+  const L=[["Vélo + renfo · lundi",D.bike],["Côtes · 500 m à 8 %, en semaine allégée",D.hills],["Fractionné · allure semi et 10 km",D.intervals.concat(["Progression : 5×1 000 m → 6×1 000 m → 4×2 000 m → 3×3 000 m → 2×5 000 m → 3×4 000 m."])],["Fractionné · VMA",D.vma],["Week-end choc",D.choc],["Endurance fondamentale (EF) · mercredi et jeudi",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
   $("lib").innerHTML=L.map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 }
 
@@ -565,18 +571,18 @@ function drawChart(){
     if(p.from>1)el("line",{x1:x0,x2:x0,y1:T-26,y2:B,class:"c-sep"});
     el("text",{x:x0+4,y:T-16,class:"c-phase"},p.name.toUpperCase());
   });
-  const raceMin={"35 km":195,"50 km":285,"74 km":450};
+  const raceMin={"35 km":195,"50 km":285,"Verneuil 30 km":210,"74 km":450};
   W.forEach((w,i)=>{
     const x=L+i*bw+2,wd=bw-4,s=effSlot(w,i,"sat");
     let m=s.long??s.ef??75,cls={C:"c-load",A:"c-lightw",T:"c-taper",Rc:"c-lightw"}[w.t];
     if(w.t==="R"){
       m=raceMin[w.race];cls="c-race";
-      el("text",{x:x+wd/2,y:y(m)-6,"text-anchor":w.final?"end":"middle",class:"c-racelbl"},w.race);
+      el("text",{x:x+wd/2,y:y(m)-6,"text-anchor":w.final?"end":"middle",class:"c-racelbl"},w.race.replace("Verneuil ",""));
     }
     el("rect",{x,y:y(m),width:wd,height:B-y(m),rx:1.5,class:cls+" c-bar"}).addEventListener("click",()=>goWeek(i));
   });
   PHASES.forEach(p=>{const d=monday(p.from-1);el("text",{x:L+(p.from-1)*bw,y:B+16,class:"c-axis"},"S"+p.from+" · "+fmtD(d))});
-  el("text",{x:R,y:B+32,"text-anchor":"end",class:"c-axis"},"Courses : durée estimée (35 ≈ 3 h 15, 50 ≈ 4 h 45, 74 ≈ 7 h 30)");
+  el("text",{x:R,y:B+32,"text-anchor":"end",class:"c-axis"},"Courses : durée estimée (35 ≈ 3 h 15, 50 ≈ 4 h 45, Verneuil ≈ 3 h 30, 74 ≈ 7 h 30)");
 }
 
 // Synchronisation par Gist GitHub. Réutilisable telle quelle dans d'autres apps :
