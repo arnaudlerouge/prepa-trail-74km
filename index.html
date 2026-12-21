@@ -210,8 +210,8 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 
   <div class="sec"><h2>Courses</h2>
     <div class="races">
-      <div class="race-row"><span class="km">35 km</span><span class="when">Sam. 30 janvier 2027<br><span class="dim">Course préparatoire</span></span><span class="gap">S5</span></div>
-      <div class="race-row"><span class="km">50 km</span><span class="when">Sam. 27 mars 2027<br><span class="dim">Week-end choc · EF 1 h 15 le dimanche</span></span><span class="gap">S13</span></div>
+      <div class="race-row"><span class="km">35 km</span><span class="when">Sam. 16 janvier 2027<br><span class="dim">Course préparatoire · 3e semaine du cycle</span></span><span class="gap">S3</span></div>
+      <div class="race-row"><span class="km">50 km</span><span class="when">Sam. 13 mars 2027<br><span class="dim">Week-end choc · EF 1 h 15 le dimanche</span></span><span class="gap">S11</span></div>
       <div class="race-row"><span class="km">30 km</span><span class="when">Dim. 30 mai 2027 · Verneuil<br><span class="dim">Week-end choc · 850 m D+ · 5 sem. avant le 74</span></span><span class="gap">S22</span></div>
       <div class="race-row final"><span class="km">74 km</span><span class="when">Dim. 4 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">S27</span></div>
     </div>
@@ -225,7 +225,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
       <span><i class="sw" style="background:var(--taper)"></i>Affûtage</span>
       <span><i class="sw" style="background:var(--race)"></i>Course</span>
     </div>
-    <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 27 semaines, de 2 h 30 début janvier à 6 h le 22 mai, avec les courses de 35, 50, 30 (Verneuil) et 74 km"></svg></div>
+    <div class="chart-box"><svg id="chart" viewBox="0 0 1000 250" role="img" aria-label="Durée de la sortie longue sur 27 semaines, de 2 h 30 début janvier à 6 h le 8 mai, avec les courses de 35, 50, 30 (Verneuil) et 74 km"></svg></div>
   </div>
 
   <div class="sec"><h2>Semaine type</h2>
@@ -238,7 +238,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
       <div class="tday off"><b>DIM</b><span>Repos, sauf week-end choc</span></div>
     </div>
-    <p class="txt">Le fractionné varie les intensités : allure 10 km, allure semi et VMA. Les côtes ne se font qu'en semaine allégée, qui compte trois séances de course : côtes, EF et sortie longue de 1 h 30 au maximum. Week-ends chocs : 27–28 mars (50 km + EF 1 h 15) et 29–30 mai (fartlek + footing, puis Verneuil).</p>
+    <p class="txt">Le fractionné varie les intensités : allure 10 km, allure semi et VMA. Les côtes ne se font qu'en semaine allégée, qui compte trois séances de course : côtes, EF et sortie longue de 1 h 30 au maximum. Week-ends chocs : 13–14 mars (50 km + EF 1 h 15) et 29–30 mai (fartlek + footing, puis Verneuil).</p>
   </div>
 
   <div class="sec"><h2>Allures</h2>
@@ -288,34 +288,34 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 
 <script>
 const PHASES=[
- {from:1,to:6,name:"Vers le 35 km",sub:"28 déc. → 7 févr.",txt:"Installer le rythme 3 + 1. Sortie longue de 2 h 30 à 3 h, fractionné à allure 10 km, semi et VMA. Course le 30 janvier, puis récupération."},
- {from:7,to:14,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, blocs jusqu'à 3×3 000 m. Week-end choc les 27 et 28 mars : 50 km puis EF 1 h 15."},
- {from:15,to:24,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Sorties longues de 3 h 30 à 6 h (22 mai). Week-end choc les 29 et 30 mai avec le trail de Verneuil, puis dernière sortie longue de 4 h."},
+ {from:1,to:4,name:"Vers le 35 km",sub:"28 déc. → 24 janv.",txt:"Installer l'aérobie : sortie longue de 2 h 30 à 2 h 45, fractionné à allure semi et VMA. Course le 16 janvier, en 3e semaine du cycle, puis semaine allégée de récupération."},
+ {from:5,to:12,name:"Vers le 50 km",sub:"25 janv. → 21 mars",txt:"Sortie longue jusqu'à 3 h 45, blocs jusqu'à 3×3 000 m. Week-end choc les 13 et 14 mars, en 3e semaine du cycle : 50 km puis EF 1 h 15, puis semaine allégée."},
+ {from:13,to:24,name:"Spécifique 74 km",sub:"22 mars → 13 juin",txt:"Sorties longues de 3 h 30 à 6 h (8 mai). Week-end choc les 29 et 30 mai avec le trail de Verneuil, puis dernière sortie longue de 4 h."},
  {from:25,to:27,name:"Affûtage",sub:"14 juin → 4 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le dimanche 4 juillet."}
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
 const W=[
  {t:"C",ef:75,q:"2×12' allure semi, r. 3'",r:150,n:"Sortie du 2 janvier"},
- {t:"C",ef:75,q:"VMA : 2×(8×30\"/30\"), r. 3'",r:165},
- {t:"C",ef:80,q:"3×2 000 m allure semi, r. 2'",r:180,n:"Dernière sortie longue avant le 35 km"},
- {t:"A",ef:60,q:"Côtes 6×500 m",r:90,n:"Semaine allégée avant le 35 km : trois séances de course"},
- {t:"R",race:"35 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",n:"Course de préparation : tester allure et ravito"},
- {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du 35 km"},
+ {t:"C",ef:75,q:"VMA : 2×(8×30\"/30\"), r. 3'",r:165,n:"Dernière sortie longue avant le 35 km"},
+ {t:"R",race:"35 km",mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",n:"Course de préparation, 3e semaine du cycle : tester allure et ravito"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Semaine allégée : récupération du 35 km"},
  {t:"C",ef:80,q:"6×1 000 m allure 10 km, r. 1'30",r:180,n:"Reprise"},
- {t:"C",ef:85,q:"VMA : 10×400 m, r. 1'",r:210},
- {t:"C",ef:85,q:"4×2 000 m entre allure semi et 10 km, r. 2'",r:240},
- {t:"A",ef:60,q:"Côtes 8×500 m",r:90},
- {t:"C",ef:90,q:"3×3 000 m allure semi, r. 2'30",r:255,n:"Dernière sortie longue avant le 50 km"},
+ {t:"C",ef:80,q:"VMA : 10×400 m, r. 1'",r:195},
+ {t:"C",ef:85,q:"4×2 000 m entre allure semi et 10 km, r. 2'",r:210},
+ {t:"A",ef:60,q:"Côtes 6×500 m",r:90},
+ {t:"C",ef:85,q:"3×3 000 m allure semi, r. 2'30",r:225,n:"Dernière sortie longue avant le 50 km"},
  {t:"C",ef:80,q:"VMA : 8×400 m, r. 1'",r:150,n:"Mini-affûtage : volume réduit"},
- {t:"R",race:"50 km",choc:true,mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",sun:"EF 1 h 15",n:"Week-end choc : 50 km samedi, EF 1 h 15 dimanche sur jambes fatiguées. Répétition du 74 km : allure, ravito, matériel"},
- {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Récupération du week-end choc"},
- {t:"C",ef:95,q:"2×5 000 m allure semi, r. 3'",r:210,n:"Reprise"},
+ {t:"R",race:"50 km",choc:true,mon:"Vélo 45' + gainage léger 15'",tue:"40' dont 4×3' allure semi",wed:"EF 45'",thu:"EF 45'",sun:"EF 1 h 15",n:"Week-end choc, 3e semaine du cycle : 50 km samedi, EF 1 h 15 dimanche sur jambes fatiguées. Répétition du 74 km : allure, ravito, matériel"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 45'",sat:"Sortie 1 h 15 souple",n:"Semaine allégée : récupération du week-end choc"},
+ {t:"C",ef:90,q:"2×5 000 m allure semi, r. 3'",r:210,n:"Reprise"},
  {t:"C",ef:95,q:"VMA : 6×3', r. 1'30",r:240},
  {t:"C",ef:95,q:"4×2 000 m allure 10 km, r. 2'",r:270},
- {t:"A",ef:60,q:"Côtes 10×500 m",r:90},
+ {t:"A",ef:60,q:"Côtes 9×500 m",r:90},
  {t:"C",ef:100,q:"3×4 000 m allure semi, r. 3'",r:300,n:"5 h, dernière heure à allure 74 km"},
- {t:"C",ef:100,q:"VMA : 10×1', r. 1'",r:360,n:"Pic : 6 h en conditions de course"},
- {t:"A",ef:60,q:"Côtes 12×500 m",r:90,n:"Semaine allégée avant le week-end choc"},
+ {t:"C",ef:100,q:"VMA : 10×1', r. 1'",r:330},
+ {t:"C",ef:105,q:"6×1 000 m allure 10 km, r. 1'30",r:360,n:"Pic : 6 h en conditions de course"},
+ {t:"A",ef:60,q:"Côtes 12×500 m",r:90},
+ {t:"C",ef:95,q:"3×2 000 m allure semi, r. 2'",r:210,n:"Sortie modérée : le week-end choc arrive"},
  {t:"R",race:"Verneuil 30 km",raceDay:"sun",choc:true,tue:"5×1 000 m allure 10 km, r. 1'30",wed:"EF 1 h",thu:"EF 1 h",sat:"Fartlek 1 h le matin + footing 45' l'après-midi",n:"Week-end choc : fartlek et footing samedi, Verneuil (30 km, 850 m D+) dimanche, en mode entraînement"},
  {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 1 h",sat:"Sortie 2 h souple",n:"Assimilation du week-end choc : début de semaine souple"},
  {t:"C",ef:100,q:"3×3 000 m allure semi, r. 2'30",r:240,n:"Dernière sortie longue, dernière heure à allure 74 km"},
@@ -342,7 +342,7 @@ const D={
  intervals:["Échauffement 20' + 3 accélérations progressives.","Blocs sur terrain plat et roulant : allure semi ≈ 85–88 % FCmax, allure 10 km ≈ 88–92 % FCmax.","Récupération en trot entre les blocs (1'30 à 3'). Retour au calme 10'."],
  fartlek:["Échauffement 15' en EF.","Alterner 1' vif (allure 10 km) et 1' de trot.","Retour au calme 10'."],
  vma:["Échauffement 20' + 3 accélérations progressives.","Fractions courtes à 95–100 % de VMA (≈ allure 3 000 à 5 000 m), récupération en trot.","Même sur un trail long, la VMA compte : la VO2max est liée à la performance. Elle alterne avec le seuil et l'allure 10 km pour varier les intensités.","Retour au calme 10'."],
- choc:["Principe : cumuler sur deux jours un gros volume pour créer une surcharge, puis récupérer quelques jours pour profiter de la surcompensation.","27–28 mars : 50 km le samedi, EF 1 h 15 le dimanche sur jambes fatiguées.","29–30 mai : fartlek 1 h le matin (10×1' vif / 1' trot) et footing 45' souple l'après-midi, puis Verneuil (30 km, 850 m D+) le dimanche.","Verneuil se court en mode entraînement : allure maîtrisée, marche dans les côtes raides, ravito et matériel du 74 km.","La semaine suivante commence souple, sans séance de qualité."],
+ choc:["Principe : cumuler sur deux jours un gros volume pour créer une surcharge, puis récupérer quelques jours pour profiter de la surcompensation.","13–14 mars : 50 km le samedi, EF 1 h 15 le dimanche sur jambes fatiguées.","29–30 mai : fartlek 1 h le matin (10×1' vif / 1' trot) et footing 45' souple l'après-midi, puis Verneuil (30 km, 850 m D+) le dimanche.","Verneuil se court en mode entraînement : allure maîtrisée, marche dans les côtes raides, ravito et matériel du 74 km.","La semaine suivante commence souple, sans séance de qualité."],
  activation:["EF avec quelques blocs courts à allure semi, récupération 1'30 en trot.","Objectif : garder du rythme en restant frais."],
  shake:["15' très souple, puis 4 lignes droites de 80 m pour garder les jambes vives."],
  ef:["Allure 65–75 % FCmax, aisance respiratoire totale : tu peux parler.","Le mercredi, lendemain de la qualité, elle sert à récupérer.","Terrain plat ou vallonné, sans regarder la montre."],
@@ -395,13 +395,15 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 let order=load(K.order,{}),mods=load(K.mods,{}),updatedAt=+load(K.at,0);
 function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
 // Le plan démarre désormais le 14 déc. (2 semaines de moins) : les modifications de l'ancienne numérotation sont recalées.
-const PLAN=3;
+const PLAN=4;
 function migrate(d){
-  // Plan refait au 28 déc. : les semaines ne correspondent plus, les anciennes modifications sont abandonnées.
-  if((d.plan||1)>=PLAN)return d;
-  return {...d,plan:PLAN,order:{},mods:{}};
+  // Plan 3 : départ au 28 déc. (anciennes modifs abandonnées). Plan 4 : courses recalées, seules les semaines 1 et 2 restent identiques.
+  const v=d.plan||1;
+  if(v>=PLAN)return d;
+  const keep=o=>v<3?{}:Object.fromEntries(Object.entries(o||{}).filter(([k])=>+k<2));
+  return {...d,plan:PLAN,order:keep(d.order),mods:keep(d.mods)};
 }
-if(+load(K.plan,1)<PLAN){const m=migrate({plan:1,order,mods});order=m.order;mods=m.mods;store();try{localStorage.setItem(K.plan,String(PLAN))}catch(e){}}
+if(+load(K.plan,1)<PLAN){const m=migrate({plan:+load(K.plan,1),order,mods});order=m.order;mods=m.mods;store();try{localStorage.setItem(K.plan,String(PLAN))}catch(e){}}
 // Les échanges enregistrés avant l'ajout des jours de repos portaient sur 5 jours : vendredi et dimanche restent à leur place.
 const norm7=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,v.length===5?[v[0],v[1],v[2],v[3],"fri",v[4],"sun"]:v]));
 order=norm7(order);store();
