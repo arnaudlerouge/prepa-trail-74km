@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6b4f">
-<meta name="description" content="Plan d'entraînement de 27 semaines vers le trail de 74 km du 2 juillet 2027.">
+<meta name="description" content="Plan d'entraînement de 27 semaines vers le trail de 74 km du 4 juillet 2027.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -190,19 +190,19 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
-  <div class="page-h"><span class="eyebrow">27 semaines · 28 déc. 2026 → 2 juil. 2027</span><h1>Le plan</h1><p>Touche une semaine pour l'ouvrir.</p></div>
+  <div class="page-h"><span class="eyebrow">27 semaines · 28 déc. 2026 → 4 juil. 2027</span><h1>Le plan</h1><p>Touche une semaine pour l'ouvrir.</p></div>
   <div id="plan-list"></div>
 </section>
 
 <section id="v-info" class="view" aria-label="Infos" hidden>
-  <div class="page-h"><span class="eyebrow">Prépa Trail 74 km 2027</span><h1>Infos</h1><p>Cycles de 3 semaines de charge et 1 allégée. En charge : quatre séances de course et un jour vélo + renfo. En semaine allégée : trois séances de course, dont les côtes. Repos le vendredi et le dimanche, sauf pendant les deux week-ends chocs.</p></div>
+  <div class="page-h"><span class="eyebrow">Prépa Trail 74 km 2027</span><h1>Infos</h1><p>Cycles de 3 semaines de charge et 1 allégée. En charge : quatre séances de course et un jour vélo + renfo. En semaine allégée : trois séances de course, dont les côtes. Repos le vendredi et le dimanche, sauf pendant les deux week-ends chocs et le jour du 74 km.</p></div>
 
   <div class="sec"><h2>Courses</h2>
     <div class="races">
       <div class="race-row"><span class="km">35 km</span><span class="when">Sam. 30 janvier 2027<br><span class="dim">Course préparatoire</span></span><span class="gap">S5</span></div>
       <div class="race-row"><span class="km">50 km</span><span class="when">Sam. 27 mars 2027<br><span class="dim">Week-end choc · EF 1 h 15 le dimanche</span></span><span class="gap">S13</span></div>
       <div class="race-row"><span class="km">30 km</span><span class="when">Dim. 30 mai 2027 · Verneuil<br><span class="dim">Week-end choc · 850 m D+ · 5 sem. avant le 74</span></span><span class="gap">S22</span></div>
-      <div class="race-row final"><span class="km">74 km</span><span class="when">Ven. 2 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">S27</span></div>
+      <div class="race-row final"><span class="km">74 km</span><span class="when">Dim. 4 juillet 2027<br><span class="dim">Objectif · ≈ 500 m D+</span></span><span class="gap">S27</span></div>
     </div>
   </div>
 
@@ -280,7 +280,7 @@ const PHASES=[
  {from:1,to:6,name:"Vers le 35 km",sub:"28 déc. → 7 févr.",txt:"Installer le rythme 3 + 1. Sortie longue de 2 h 30 à 3 h, fractionné à allure 10 km, semi et VMA. Course le 30 janvier, puis récupération."},
  {from:7,to:14,name:"Vers le 50 km",sub:"8 févr. → 4 avr.",txt:"Sortie longue jusqu'à 4 h 15, blocs jusqu'à 3×3 000 m. Week-end choc les 27 et 28 mars : 50 km puis EF 1 h 15."},
  {from:15,to:24,name:"Spécifique 74 km",sub:"5 avr. → 13 juin",txt:"Sorties longues de 3 h 30 à 6 h (22 mai). Week-end choc les 29 et 30 mai avec le trail de Verneuil, puis dernière sortie longue de 4 h."},
- {from:25,to:27,name:"Affûtage",sub:"14 juin → 2 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le vendredi 2 juillet."}
+ {from:25,to:27,name:"Affûtage",sub:"14 juin → 4 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le dimanche 4 juillet."}
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
 const W=[
@@ -310,7 +310,7 @@ const W=[
  {t:"C",ef:100,q:"3×3 000 m allure semi, r. 2'30",r:240,n:"Dernière sortie longue, dernière heure à allure 74 km"},
  {t:"T",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150,n:"Volume −30 %"},
  {t:"T",ef:60,q:"4×1 000 m allure 10 km, r. 1'30",r:90,n:"Volume −50 %"},
- {t:"R",race:"74 km",final:true,raceDay:"fri",mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"EF 30'",thu:"15' décrassage + 4 lignes droites",n:"Course le vendredi. Samedi et dimanche : repos"}
+ {t:"R",race:"74 km",final:true,raceDay:"sun",mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"EF 40'",thu:"EF 30'",sat:"15' décrassage + 4 lignes droites",n:"Course le dimanche. Vendredi repos, samedi décrassage"}
 ];
 const LBL={C:"Charge",A:"Allégée",R:"Course",Rc:"Récup",T:"Affûtage"};
 const lbl=w=>w.choc?"Week-end choc":LBL[w.t];
@@ -360,8 +360,7 @@ function slotInfo(w,src){
   const c=cells(w);
   if(src===rday(w))return raceInfo(w);
   if((src==="fri"||src==="sun")&&!c[src])return {kind:"Repos",what:"Repos",rest:true,detail:D.rest};
-  if(src==="sat"){
-    if(w.final)return {...REST,what:"Repos, lendemain de course"};
+  if(src==="sat"&&!/décrassage/.test(c.sat||"")){
     if(c.sat)return w.choc?{kind:"Week-end choc · samedi",what:c.sat,detail:D.choc}:{kind:"Sortie de récupération",what:c.sat,detail:D.recup};
     return {kind:"Sortie longue",what:fmtH(w.r),detail:w.t==="A"?D.light:D.long,long:w.r};
   }
