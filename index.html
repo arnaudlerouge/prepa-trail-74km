@@ -290,7 +290,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 const PHASES=[
  {from:1,to:4,name:"Vers le 35 km",sub:"28 déc. → 24 janv.",txt:"Installer l'aérobie : sortie longue de 2 h 30 à 2 h 45, fractionné à allure semi et VMA. Course le 16 janvier, en 3e semaine du cycle, puis semaine allégée de récupération."},
  {from:5,to:12,name:"Vers le 50 km",sub:"25 janv. → 21 mars",txt:"Sortie longue jusqu'à 3 h 45, blocs jusqu'à 3×3 000 m. Week-end choc les 13 et 14 mars, en 3e semaine du cycle : 50 km puis EF 1 h 15, puis semaine allégée."},
- {from:13,to:24,name:"Spécifique 74 km",sub:"22 mars → 13 juin",txt:"Sorties longues de 3 h 30 à 6 h (8 mai). Week-end choc les 29 et 30 mai avec le trail de Verneuil, puis dernière sortie longue de 4 h."},
+ {from:13,to:24,name:"Spécifique 74 km",sub:"22 mars → 13 juin",txt:"Sorties longues de 3 h 30 à 6 h (8 mai). Week-end choc les 29 et 30 mai avec le trail de Verneuil, dernière sortie longue de 4 h la semaine suivante, puis semaine allégée."},
  {from:25,to:27,name:"Affûtage",sub:"14 juin → 4 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le dimanche 4 juillet."}
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
@@ -317,8 +317,8 @@ const W=[
  {t:"A",ef:60,q:"Côtes 12×500 m",r:90},
  {t:"C",ef:95,q:"3×2 000 m allure semi, r. 2'",r:210,n:"Sortie modérée : le week-end choc arrive"},
  {t:"R",race:"Verneuil 30 km",raceDay:"sun",choc:true,tue:"5×1 000 m allure 10 km, r. 1'30",wed:"EF 1 h",thu:"EF 1 h",sat:"Fartlek 1 h le matin + footing 45' l'après-midi",n:"Week-end choc : fartlek et footing samedi, Verneuil (30 km, 850 m D+) dimanche, en mode entraînement"},
- {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 1 h",sat:"Sortie 2 h souple",n:"Assimilation du week-end choc : début de semaine souple"},
- {t:"C",ef:100,q:"3×3 000 m allure semi, r. 2'30",r:240,n:"Dernière sortie longue, dernière heure à allure 74 km"},
+ {t:"C",ef:100,q:"3×3 000 m allure semi, r. 2'30",r:240,n:"Dernière sortie longue, dernière heure à allure 74 km. Mardi à 2 jours de Verneuil : passe-le en EF si les jambes sont lourdes"},
+ {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 1 h",sat:"Sortie 1 h 30 souple",n:"Semaine allégée : récupération du cycle avant l'affûtage"},
  {t:"T",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150,n:"Volume −30 %"},
  {t:"T",ef:60,q:"4×1 000 m allure 10 km, r. 1'30",r:90,n:"Volume −50 %"},
  {t:"R",race:"74 km",final:true,raceDay:"sun",mon:"Vélo 45' facile + gainage léger 15'",tue:"35' dont 3×3' allure semi",wed:"EF 40'",thu:"EF 30'",sat:"15' décrassage + 4 lignes droites",n:"Course le dimanche. Vendredi repos, samedi décrassage"}
@@ -395,13 +395,16 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 let order=load(K.order,{}),mods=load(K.mods,{}),updatedAt=+load(K.at,0);
 function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
 // Le plan démarre désormais le 14 déc. (2 semaines de moins) : les modifications de l'ancienne numérotation sont recalées.
-const PLAN=4;
+const PLAN=5;
 function migrate(d){
   // Plan 3 : départ au 28 déc. (anciennes modifs abandonnées). Plan 4 : courses recalées, seules les semaines 1 et 2 restent identiques.
   const v=d.plan||1;
   if(v>=PLAN)return d;
   const keep=o=>v<3?{}:Object.fromEntries(Object.entries(o||{}).filter(([k])=>+k<2));
-  return {...d,plan:PLAN,order:keep(d.order),mods:keep(d.mods)};
+  // Plan 5 : semaines 23 et 24 inversées.
+  const sw=o=>{const r={...o};delete r[22];delete r[23];if(o[22])r[23]=o[22];if(o[23])r[22]=o[23];return r};
+  const o4=v<4?keep(d.order):d.order||{},m4=v<4?keep(d.mods):d.mods||{};
+  return {...d,plan:PLAN,order:sw(o4),mods:sw(m4)};
 }
 if(+load(K.plan,1)<PLAN){const m=migrate({plan:+load(K.plan,1),order,mods});order=m.order;mods=m.mods;store();try{localStorage.setItem(K.plan,String(PLAN))}catch(e){}}
 // Les échanges enregistrés avant l'ajout des jours de repos portaient sur 5 jours : vendredi et dimanche restent à leur place.
