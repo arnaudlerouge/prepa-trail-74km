@@ -69,8 +69,12 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .top-meta{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center;font-size:.8rem;color:var(--muted)}
 .banner{margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--pine-soft);color:var(--pine);font-size:.88rem}
 .days{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.day{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 10px 12px 12px;transition:background .12s}
-.day.rest{background:transparent;border-style:dashed;padding-block:8px}
+.day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 10px 14px 14px;transition:background .12s}
+.day.rest{background:transparent;border-style:dashed;padding-block:8px;align-items:center}
+.day.rest .d-kind{display:none}
+.day.rest .d-top{margin:0}
+.day.rest .d-what{font-size:1.02rem;font-weight:400;color:var(--muted)}
+.day.rest .d-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .day.race{border-color:var(--race);background:var(--race-soft)}
 .day.today{border-color:var(--pine);box-shadow:inset 4px 0 0 var(--pine)}
 .day.picked,.day.over{outline:2px solid var(--pine);outline-offset:-1px;background:var(--pine-soft)}
@@ -79,22 +83,28 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .d-date{display:grid;gap:1px;padding-top:1px}
 .d-date b{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.04em;line-height:1.1}
 .d-date span{font-family:var(--f-mono);font-size:.66rem;color:var(--muted)}
-.today .d-date b{color:var(--pine)}
+.today .d-date b,.today .d-day{color:var(--pine)}
+.d-kind::before{content:"· "}
 .d-main{display:grid;min-width:0}
 .d-head{display:grid;gap:2px;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer}
 .d-head:disabled{cursor:default}
-.d-kind{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.d-what{font-weight:600;font-size:1.02rem;overflow-wrap:anywhere}
-.race .d-what{font-family:var(--f-display);font-size:1.5rem;color:var(--race);line-height:1.1}
+.d-top{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;min-width:0;white-space:nowrap}
+.d-top>*{flex:none}
+.d-top .d-kind{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em}
+.d-day{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.04em;line-height:1}
+.d-dt{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.d-kind{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.d-what{font-weight:600;font-size:1.32rem;line-height:1.28;overflow-wrap:anywhere}
+.race .d-what{font-family:var(--f-display);font-size:1.8rem;color:var(--race);line-height:1.1}
 .rest .d-what{font-weight:400;color:var(--muted);font-size:.92rem}
-.from{font-family:var(--f-mono);font-size:.66rem;color:var(--pine)}
-.was{font-family:var(--f-mono);font-size:.66rem;color:var(--taper)}
-.d-more{margin:8px 0 0;padding-left:18px;font-size:.88rem;color:var(--muted);display:grid;gap:3px}
+.from{font-family:var(--f-mono);font-size:.76rem;color:var(--pine)}
+.was{font-family:var(--f-mono);font-size:.76rem;color:var(--taper)}
+.d-more{margin:10px 0 0;padding-left:18px;font-size:1.06rem;line-height:1.45;color:var(--ink);display:grid;gap:3px}
 .edit{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-.edit label{font-size:.8rem;color:var(--muted)}
+.edit label{font-size:.92rem;color:var(--muted)}
 .edit-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .edit input{width:88px}
-.today-tag{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
+.today-tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
 .swap{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--pine);font-size:1.05rem;cursor:pointer}
 .swap[aria-pressed="true"]{background:var(--pine);color:var(--surface);border-color:var(--pine)}
 .note-box{margin-top:12px;padding:10px 12px;border-left:3px solid var(--pine);background:var(--surface);border-radius:0 6px 6px 0;font-size:.9rem}
@@ -361,12 +371,12 @@ function slotInfo(w,src){
   if(src===rday(w))return raceInfo(w);
   if((src==="fri"||src==="sun")&&!c[src])return {kind:"Repos",what:"Repos",rest:true,detail:D.rest};
   if(src==="sat"&&!/décrassage/.test(c.sat||"")){
-    if(c.sat)return w.choc?{kind:"Week-end choc · samedi",what:c.sat,detail:D.choc}:{kind:"Sortie de récupération",what:c.sat,detail:D.recup};
+    if(c.sat)return w.choc?{kind:"Week-end choc",what:c.sat,detail:D.choc}:{kind:"Sortie de récupération",what:c.sat,detail:D.recup};
     return {kind:"Sortie longue",what:fmtH(w.r),detail:w.t==="A"?D.light:D.long,long:w.r};
   }
   const what=c[src];
   if(what==="Repos")return {kind:"Repos",what,rest:true,detail:D.rest};
-  if(/^EF/.test(what)){const m=minsOf(what);return {kind:"Endurance fondamentale",what:fmtH(m),detail:D.ef,ef:m}}
+  if(/^EF/.test(what)){const m=minsOf(what);return {kind:"EF · endurance",what:fmtH(m),detail:D.ef,ef:m}}
   if(src==="mon")return {kind:"Vélo + renfo",what,detail:D.bike};
   if(/décrassage/.test(what))return {kind:"Décrassage",what,detail:D.shake};
   if(/Côtes/.test(what))return {kind:"Qualité · côtes",what,detail:D.hills};
@@ -399,7 +409,7 @@ function effSlot(w,i,src){
   const b=slotInfo(w,src),m=mods[i]?.[src];
   if(b.fixed||m==null)return b;
   if(b.long!=null)return {...b,what:fmtH(m),long:m,was:"prévu "+fmtH(b.long)};
-  return {kind:"Endurance fondamentale",what:fmtH(m),detail:D.ef,ef:m,was:"prévu : "+(b.ef!=null?"EF "+fmtH(b.ef):b.what)};
+  return {kind:"EF · endurance",what:fmtH(m),detail:D.ef,ef:m,was:"prévu : "+(b.ef!=null?"EF "+fmtH(b.ef):b.what)};
 }
 function commit(){
   updatedAt=Date.now();store();renderCount();renderPlan();drawChart();sync.schedule();
@@ -445,10 +455,10 @@ function renderWeek(){
     const canMove=!s.fixed;
     const cls=["day",s.rest?"rest":"",s.race?"race":"",isToday?"today":"",picked!==null&&picked===pos?"picked":"",picked!==null&&canMove&&picked!==pos?"target":""].filter(Boolean).join(" ");
     return `<li class="${cls}" data-p="${pos??""}" data-k="${k}"${canMove?' draggable="true"':""}>
-      <div class="d-date"><b>${lbl}</b><span>${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}</div>
       <div class="d-main">
+        <div class="d-top"><b class="d-day">${lbl}</b><span class="d-dt">${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}<span class="d-kind">${s.kind}</span></div>
         <button type="button" class="d-head"${s.detail?` aria-expanded="${!!isOpen}"`:" disabled"}>
-          <span class="d-kind">${s.kind}</span><span class="d-what">${s.what}</span>
+          <span class="d-what">${s.what}</span>
           ${s.was?`<span class="was">✎ ${s.was}</span>`:""}
           ${moved?`<span class="from">↔ prévu ${DLBL[src]}</span>`:""}
         </button>
