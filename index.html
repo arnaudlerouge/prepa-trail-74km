@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 27 semaines, « Infos » regroupe courses, profil, allures, contenu des séances et synchronisation. */
+/* Layout : app à trois onglets. « Semaine » ouvre sur la semaine en cours (7 jours en liste), « Plan » liste les 27 semaines, « Infos » regroupe courses, profil de la saison et semaine type. */
 :root{
   --bg:#f3f5f2; --surface:#ffffff; --ink:#1b2420; --muted:#5d6b64; --line:#d8ded9;
   --pine:#2f6b4f; --pine-soft:#e2eee7; --light:#e9edf3; --light-ink:#45607f;
@@ -125,17 +125,13 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .page-h p{color:var(--muted);font-size:.9rem}
 .phase{display:grid;gap:8px;margin-top:18px}
 .phase h2{font-size:1.4rem}
-.phase p{color:var(--muted);font-size:.86rem}
 .pw-list{display:grid;gap:6px}
-.pw{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 12px;align-items:center;text-align:left;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;cursor:pointer}
-.pw-n{font-family:var(--f-display);font-weight:700;font-size:1.15rem;grid-row:1/span 2}
-.pw-main{font-weight:600;font-size:.95rem;min-width:0}
-.pw-d{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);grid-column:2}
-.pw .chip{grid-row:1/span 2;grid-column:3}
+.pw{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;text-align:left;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.pw-n{font-family:var(--f-display);font-weight:700;font-size:1.3rem}
+.pw-d{font-family:var(--f-mono);font-size:.84rem;color:var(--muted)}
 .pw.A,.pw.Rc{background:color-mix(in srgb,var(--light) 55%,var(--surface))}
 .pw.T{background:color-mix(in srgb,var(--taper-soft) 60%,var(--surface))}
 .pw.R{border-color:var(--race)}
-.pw.R .pw-main{color:var(--race);font-family:var(--f-display);font-size:1.15rem}
 .pw.now{box-shadow:inset 4px 0 0 var(--pine);border-color:var(--pine)}
 
 .sec{display:grid;gap:10px;margin-top:28px}
@@ -171,17 +167,6 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .tday.key b{color:var(--pine)}
 .tday.off{background:transparent;border-style:dashed}
 .txt{font-size:.92rem;color:var(--muted);max-width:68ch}
-.lib{display:grid;gap:8px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
-summary{cursor:pointer;font-weight:600}
-details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9rem}
-.box{display:grid;gap:10px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.box .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.steps{margin:0;padding-left:20px;display:grid;gap:4px}
-#sync-token{flex:1 1 200px;min-width:0}
-.status{font-size:.88rem}
-.status.ok{color:var(--pine)}
-.status.err{color:var(--race)}
 
 /* Barre d'onglets */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
@@ -251,45 +236,6 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
       <div class="tday off"><b>DIM</b><span>Repos, sauf week-end choc</span></div>
     </div>
-    <p class="txt">Exemple avec télétravail lundi, mardi et jeudi. Avec d'autres jours de télétravail, les séances se décalent. Avec un ou deux jours seulement, le vélo passe au dimanche si besoin et une séance peut être retirée. En général, le renfo se fait le jour de l'EF longue. L'EF du mercredi ne bouge pas.</p>
-    <p class="txt" style="margin-top:8px">Le fractionné varie les intensités : allure 10 km, allure semi et VMA. Les côtes ne se font qu'en semaine allégée, qui compte trois séances de course : côtes, EF et sortie longue de 1 h 30 au maximum. Week-ends chocs : 13–14 mars (50 km + EF 1 h 15) et 29–30 mai (fartlek + footing, puis Verneuil).</p>
-  </div>
-
-  <div class="sec"><h2>Allures</h2>
-    <p class="txt">EF : 65–75 % FCmax, aisance respiratoire totale. Allure semi : 85–88 % FCmax. Allure 10 km : 88–92 % FCmax. Allure 74 km : environ 70 % FCmax. VMA : 95–100 % de ta VMA, l'allure que tu tiens 6 minutes.</p>
-  </div>
-
-  <div class="sec"><h2>Contenu des séances</h2><div class="lib" id="lib"></div></div>
-
-  <div class="sec"><h2>Conseils</h2>
-    <p class="txt">En cas de fatigue anormale ou de douleur, passe la séance qualité en EF et raccourcis la sortie longue. Une semaine ratée ne se rattrape pas : on reprend le plan là où il en est. Le 35 et le 50 km sont à caler sur de vraies épreuves ; un écart d'une semaine se gère en décalant le cycle concerné.</p>
-  </div>
-
-  <div class="sec"><h2>Synchronisation</h2>
-    <div class="box">
-      <div id="sync-off">
-        <p class="txt">Pour retrouver tes modifications sur tous tes appareils, l'app les enregistre dans un Gist secret de ton compte GitHub. Il faut un jeton d'accès limité aux Gists, à coller une fois par appareil.</p>
-        <ol class="txt steps">
-          <li>Ouvre <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=pwa-sync" target="_blank" rel="noopener">la création de jeton sur GitHub</a> : la case « gist » est déjà cochée.</li>
-          <li>Choisis une durée de validité, puis « Generate token ».</li>
-          <li>Copie le jeton et colle-le ci-dessous.</li>
-        </ol>
-        <form id="sync-form" class="edit-row" style="margin-top:10px">
-          <label for="sync-token" class="sr">Jeton GitHub</label>
-          <input id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" required>
-          <button type="submit" class="btn solid">Connecter</button>
-        </form>
-      </div>
-      <div id="sync-on" class="row" hidden>
-        <button type="button" class="btn" id="sync-now">Synchroniser maintenant</button>
-        <button type="button" class="link-btn" id="sync-out">Déconnecter cet appareil</button>
-      </div>
-      <p class="status" id="sync-status" aria-live="polite"></p>
-    </div>
-  </div>
-
-  <div class="sec"><h2>Tes modifications</h2>
-    <div class="box row"><p class="txt" id="count" style="flex:1 1 240px">Aucune modification.</p><button type="button" class="btn" id="reset" disabled>Revenir au plan d'origine</button></div>
   </div>
 </section>
 
@@ -302,10 +248,10 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
 
 <script>
 const PHASES=[
- {from:1,to:4,name:"Vers le 35 km",sub:"28 déc. → 24 janv.",txt:"Installer l'aérobie : sortie longue de 2 h 30 à 2 h 45, fractionné à allure semi et VMA. Course le 16 janvier, en 3e semaine du cycle, puis semaine allégée de récupération."},
- {from:5,to:12,name:"Vers le 50 km",sub:"25 janv. → 21 mars",txt:"Sortie longue jusqu'à 3 h 45, blocs jusqu'à 3×3 000 m. Week-end choc les 13 et 14 mars, en 3e semaine du cycle : 50 km puis EF 1 h 15, puis semaine allégée."},
- {from:13,to:24,name:"Spécifique 74 km",sub:"22 mars → 13 juin",txt:"Sorties longues de 3 h 30 à 6 h (8 mai). Week-end choc les 29 et 30 mai avec le trail de Verneuil, dernière sortie longue de 4 h la semaine suivante, puis semaine allégée."},
- {from:25,to:27,name:"Affûtage",sub:"14 juin → 4 juil.",txt:"Volume réduit d'environ 30 % puis 50 %, en gardant un peu d'intensité. Course le dimanche 4 juillet."}
+ {from:1,to:4,name:"Vers le 35 km"},
+ {from:5,to:12,name:"Vers le 50 km"},
+ {from:13,to:24,name:"Spécifique 74 km"},
+ {from:25,to:27,name:"Affûtage"}
 ];
 // t: C charge, A allégée, R course, Rc récupération, T affûtage. ef/r en minutes.
 const W=[
@@ -467,7 +413,7 @@ function effSlot(w,i,src){
   return {kind:"EF · endurance",what:fmtH(m),detail:D.ef,ef:m,was:"prévu : "+(b.ef!=null?"EF "+fmtH(b.ef):b.what)};
 }
 function commit(){
-  updatedAt=Date.now();store();renderCount();renderPlan();drawChart();sync.schedule();
+  updatedAt=Date.now();store();drawChart();sync.schedule();
 }
 
 const today=new Date();today.setHours(0,0,0,0);
@@ -530,25 +476,11 @@ function renderPlan(){
   $("plan-list").innerHTML=PHASES.map(p=>{
     let rows="";
     for(let n=p.from;n<=p.to;n++){
-      const i=n-1,w=W[i],m=monday(i);
-      let main;
-      if(w.t==="R")main=w.race+" · "+DLBL[rday(w)]+" "+fmtD(raceDate(i));
-      else{const sat=effSlot(w,i,"sat"),tue=effSlot(w,i,"tue");main=(sat.long!=null?"Sortie "+sat.what:sat.what)+" · "+(tue.ef!=null?"EF "+tue.what:tue.what)}
-      rows+=`<button type="button" class="pw ${w.t}${i===cur?" now":""}" data-i="${i}"><span class="pw-n">S${n}</span><span class="pw-main">${main}</span><span class="pw-d">${fmtD(m)} → ${fmtD(new Date(m.getTime()+6*DAY))}</span><span class="chip ${w.t}">${lbl(w)}</span></button>`;
+      const i=n-1,m=monday(i);
+      rows+=`<button type="button" class="pw ${W[i].t}${i===cur?" now":""}" data-i="${i}"><span class="pw-n">Semaine ${n}</span><span class="pw-d">${fmtD(m)} → ${fmtD(new Date(m.getTime()+6*DAY))}</span></button>`;
     }
-    return `<div class="phase"><span class="eyebrow">Semaines ${p.from}–${p.to} · ${p.sub}</span><h2>${p.name}</h2><p>${p.txt}</p><div class="pw-list">${rows}</div></div>`;
+    return `<div class="phase"><h2>${p.name}</h2><div class="pw-list">${rows}</div></div>`;
   }).join("");
-}
-
-function renderLib(){
-  const L=[["Vélo",D.bike],["Renfo · le jour de l'EF longue, ou avec le vélo",D.renfo],["Côtes · 500 m à 8 %, en semaine allégée",D.hills],["Fractionné · allure semi et 10 km",D.intervals.concat(["Progression : 2×12' → 3×2 000 m → 6×1 000 m → 4×2 000 m → 3×3 000 m → 2×5 000 m → 3×4 000 m."])],["Fractionné · VMA",D.vma],["Week-end choc",D.choc],["Endurance fondamentale (EF)",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
-  $("lib").innerHTML=L.map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
-}
-
-function renderCount(){
-  const n=Object.keys(mods).length;
-  $("count").textContent=n?`${n} semaine${n>1?"s":""} modifiée${n>1?"s":""} (séances passées en EF ou durées changées).`:"Aucune modification.";
-  $("reset").disabled=!n;
 }
 
 function show(v){
@@ -601,14 +533,6 @@ $("v-week").addEventListener("touchend",e=>{
 // Événements : onglets, plan, infos
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>show(t.dataset.v));
 $("plan-list").addEventListener("click",e=>{const b=e.target.closest(".pw");if(b)goWeek(+b.dataset.i)});
-let armed=null;
-$("reset").onclick=()=>{
-  const btn=$("reset");
-  if(!armed){btn.textContent="Confirmer : tout effacer";armed=setTimeout(()=>{armed=null;btn.textContent="Revenir au plan d'origine"},4000);return}
-  clearTimeout(armed);armed=null;btn.textContent="Revenir au plan d'origine";
-  order={};mods={};commit();renderWeek();
-};
-
 // Profil : barres = durée de la sortie longue (avec modifications), courses en drapeau
 function drawChart(){
   const svg=$("chart"),NS="http://www.w3.org/2000/svg";svg.textContent="";
@@ -696,35 +620,17 @@ function GistSync({app,getLocal,onRemote,onStatus}){
   };
 }
 
-let lastSync=null;
+// Plus d'écran de réglage : la synchronisation continue en silence sur un appareil déjà connecté.
 const sync=GistSync({
   app:"prepa74",
   getLocal:()=>({app:"prepa74",plan:PLAN,updatedAt,order,mods,tt}),
-  onRemote:d=>{d=migrate(d);mods=d.mods||{};tt=d.tt||tt;updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
-  onStatus:showSync
+  onRemote:d=>{d=migrate(d);mods=d.mods||{};tt=d.tt||tt;updatedAt=d.updatedAt||0;store();renderWeek();drawChart()},
+  onStatus:()=>{}
 });
-function showSync(s){
-  const on=sync.connected(),st=$("sync-status");
-  $("sync-off").hidden=on;$("sync-on").hidden=!on;
-  st.className="status";
-  if(s.state==="ok"){lastSync=s.at;st.classList.add("ok");st.textContent="Synchronisé à "+s.at.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+"."}
-  else if(s.state==="busy")st.textContent="Synchronisation…";
-  else if(s.state==="offline")st.textContent="Hors ligne : la synchronisation reprendra au retour du réseau.";
-  else if(s.state==="error"){
-    st.classList.add("err");
-    st.textContent=s.auth?"GitHub refuse ce jeton. Vérifie qu'il a l'accès « gist » et qu'il n'a pas expiré, puis reconnecte cet appareil."
-      :s.net?"Impossible de joindre GitHub depuis cette page. La synchronisation marche dans l'application installée, avec du réseau."
-      :"Synchronisation impossible ("+s.msg+"). Nouvel essai à la prochaine modification.";
-  }
-  else st.textContent=lastSync?"":"Cet appareil n'est pas connecté : tes modifications restent sur cet appareil.";
-}
-$("sync-form").addEventListener("submit",e=>{e.preventDefault();const t=$("sync-token").value;$("sync-token").value="";if(t.trim())sync.connect(t)});
-$("sync-now").onclick=()=>sync.run();
-$("sync-out").onclick=()=>sync.disconnect();
 addEventListener("online",()=>sync.run());
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync.run()});
 
-renderWeek();renderPlan();renderLib();renderCount();drawChart();showSync({state:"off"});sync.run();
+renderWeek();renderPlan();drawChart();sync.run();
 </script>
 
 <script>
