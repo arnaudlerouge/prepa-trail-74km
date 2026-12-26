@@ -80,14 +80,22 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .day.rest .d-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .day.race{border-color:var(--race);background:var(--race-soft)}
 .day.today{border-color:var(--pine);box-shadow:inset 4px 0 0 var(--pine)}
-.day.picked,.day.over{outline:2px solid var(--pine);outline-offset:-1px;background:var(--pine-soft)}
-.day.dragging{opacity:.45}
-.swapping .day.target{cursor:pointer}
 .d-date{display:grid;gap:1px;padding-top:1px}
 .d-date b{font-family:var(--f-display);font-size:1.15rem;letter-spacing:.04em;line-height:1.1}
 .d-date span{font-family:var(--f-mono);font-size:.66rem;color:var(--muted)}
 .today .d-date b,.today .d-day{color:var(--pine)}
 .d-main{display:grid;min-width:0}
+.d-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.swap{width:44px;height:44px;margin:-8px 0 -10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--pine);font-size:1.15rem;cursor:pointer}
+.swap[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--surface)}
+.day.picked{border-color:var(--pine);background:var(--pine-soft)}
+.day.target{cursor:pointer;border-color:var(--pine)}
+.day.target .swap{visibility:hidden}
+.day.free{background:transparent;border-style:dashed;padding-block:12px}
+.day.free .d-top{margin:0}
+.swap-bar{margin-top:10px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:1rem;color:var(--muted)}
+.swap-bar .link-btn{font-size:1rem;min-height:40px}
+.swap-bar[hidden]{display:none}
 .d-head{display:grid;gap:2px;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer}
 .d-head:disabled{cursor:default}
 .site{margin-top:12px;display:grid;gap:8px}
@@ -114,8 +122,6 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .edit-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .edit input{width:88px}
 .today-tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
-.swap{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--pine);font-size:1.05rem;cursor:pointer}
-.swap[aria-pressed="true"]{background:var(--pine);color:var(--surface);border-color:var(--pine)}
 .note-box{margin-top:12px;padding:10px 12px;border-left:3px solid var(--pine);background:var(--surface);border-radius:0 6px 6px 0;font-size:.9rem}
 .hint{font-size:.8rem;color:var(--muted);margin-top:14px}
 
@@ -193,9 +199,10 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
     <div class="site-b" id="site-b"></div>
     <p class="site-tip" id="site-tip" hidden></p>
   </div>
+  <p class="swap-bar" id="wk-swap" aria-live="polite" hidden><span id="swap-msg"></span><button type="button" class="link-btn" id="swap-undo"></button></p>
   <ol class="days" id="days"></ol>
   <p class="note-box" id="wk-note" hidden></p>
-  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Les jours se recalent quand tu changes tes jours de télétravail. Balaye vers la gauche ou la droite pour changer de semaine.</p>
+  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Touche ⇄ pour échanger deux séances. Changer tes jours de télétravail recalcule toute la semaine. Balaye vers la gauche ou la droite pour changer de semaine.</p>
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
@@ -351,10 +358,10 @@ function slotInfo(w,src){
 // Modifications de l'utilisateur : ordre des jours (échanges) et durées (EF ou sortie longue), par semaine
 const DAYS=["mon","tue","wed","thu","fri","sat","sun"],DLBL={mon:"lun.",tue:"mar.",wed:"mer.",thu:"jeu.",fri:"ven.",sat:"sam.",sun:"dim."};
 const WEEK=[["LUN",0],["MAR",1],["MER",2],["JEU",3],["VEN",4],["SAM",5],["DIM",6]];
-const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1",tt:"prepa74-teletravail-v1",plan:"prepa74-plan"};
+const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1",tt:"prepa74-teletravail-v1",sw:"prepa74-echanges-v1",plan:"prepa74-plan"};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let order=load(K.order,{}),mods=load(K.mods,{}),tt=load(K.tt,{}),updatedAt=+load(K.at,0);
-function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.tt,JSON.stringify(tt));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
+let order=load(K.order,{}),mods=load(K.mods,{}),tt=load(K.tt,{}),swaps=load(K.sw,{}),updatedAt=+load(K.at,0);
+function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.tt,JSON.stringify(tt));localStorage.setItem(K.sw,JSON.stringify(swaps));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
 // Le plan démarre désormais le 14 déc. (2 semaines de moins) : les modifications de l'ancienne numérotation sont recalées.
 const PLAN=5;
 function migrate(d){
@@ -391,13 +398,15 @@ const FEW={
  race:t=>{const u=t.filter(d=>d!=="fri");return !u.length?{}:!u[1]?{[u[0]]:"tue"}:{[u[0]]:"tue",[u[1]]:"mon"}},
  post:t=>t[0]!=="mon"?FEW.load(t):!t[1]?{mon:"mon"}:{mon:"mon",[t[1]]:t[1]==="fri"?"thu":"tue"}
 };
-function layout(i){
+// swaps[semaine] = ordre choisi à la main (lundi → dimanche). Changer le télétravail recalcule l'ordre et l'efface.
+const layout=i=>swaps[i]||baseLayout(i);
+function baseLayout(i){
   const t=ttOf(i),k=kindOf(W[i]);
   if(t.length===1||t.length===2){const f={wed:"wed",sat:"sat",...FEW[k](t)};return DAYS.map(d=>f[d]||(d==="sun"&&cells(W[i]).sun||d===rday(W[i])?d:null))}
   return [...LAY[k][t.length===3?SITES.find(d=>!t.includes(d)):t.length===4&&k!=="race"?"mon":"fri"],"sat","sun"];
 }
 // Le renfo se fait le jour de l'EF longue. Il reste avec le vélo si le vendredi est sur site, sauf quand le vélo tombe le dimanche.
-const splitRenfo=i=>{const l=layout(i);return ["load","post"].includes(kindOf(W[i]))&&l.includes("thu")&&(ttOf(i).includes("fri")||l[6]==="mon")};
+const splitRenfo=i=>{const l=baseLayout(i);return ["load","post"].includes(kindOf(W[i]))&&l.includes("thu")&&(ttOf(i).includes("fri")||l[6]==="mon")};
 function daySlot(i,src){
   const w=W[i],s=effSlot(w,i,src),[bike,renfo]=cells(w).mon.split(/ \+ (.*)/);
   if(src==="mon"){
@@ -420,7 +429,7 @@ function commit(){
 const today=new Date();today.setHours(0,0,0,0);
 const cur=Math.floor((today-START)/(7*DAY));
 const home=Math.min(Math.max(cur,0),W.length-1);
-let vw=home;
+let vw=home,picked=null; // picked = {i, k} : semaine et jour de la séance à échanger
 const open=new Set();
 const phaseOf=i=>PHASES.find(p=>i+1>=p.from&&i+1<=p.to);
 
@@ -448,20 +457,29 @@ function renderWeek(){
   if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 28 décembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
   else b.hidden=true;
   const tw=ttOf(i),lay=layout(i),tips=[];
+  if(picked&&picked.i!==i)picked=null;
   $("site-b").innerHTML=SITES.map(d=>`<button type="button" data-site="${d}" aria-pressed="${tw.includes(d)}" aria-label="${SNAME[d]}">${DLBL[d].replace(".","").toUpperCase()}</button>`).join("");
   if(!tw.length)tips.push("Choisis tes jours. En attendant, les jours des séances sont provisoires.");
   const out=["mon","tue","thu"].filter(x=>!lay.includes(x)&&!effSlot(w,i,x).rest).map(x=>x==="mon"?"vélo":x==="thu"?"EF "+fmtH(effSlot(w,i,x).ef):effSlot(w,i,x).what);
   if(out.length)tips.push((kindOf(w)==="race"?"Retiré pour garder des jambes fraîches avant la course : ":"Retiré faute de jour disponible : ")+out.join(" ; ")+".");
-  if(lay[6]==="mon")tips.push("Vélo le dimanche, faute d'autre jour disponible.");
+  if(!swaps[i]&&lay[6]==="mon")tips.push("Vélo le dimanche, faute d'autre jour disponible.");
   $("site-tip").hidden=!tips.length;$("site-tip").textContent=tips.join(" ");
+  $("wk-swap").hidden=!picked&&!swaps[i];
+  $("swap-msg").textContent=picked?"Touche la séance ou le jour libre avec lequel l'échanger.":"Séances interverties.";
+  $("swap-undo").textContent=picked?"Annuler":"Rétablir l'ordre";
   $("days").innerHTML=lay.map((src,k)=>{
-    const s=src?daySlot(i,src):null;
-    if(!s||s.rest)return "";
+    const s=src?daySlot(i,src):null,free=!s||s.rest;
+    if(free&&!picked)return "";
     const date=new Date(m.getTime()+k*DAY),isToday=date.getTime()===today.getTime();
-    const isOpen=open.has(i+"-"+src)&&s.detail;
-    return `<li class="day${s.race?" race":""}${isToday?" today":""}" data-src="${src}">
+    const onSite=k===2||(k<5&&tw.length>0&&!tw.includes(DAYS[k]));
+    const isPicked=picked?.k===k,target=picked&&!isPicked&&!s?.fixed;
+    const cls="day"+(free?" free":"")+(s?.race?" race":"")+(isToday?" today":"")+(isPicked?" picked":"")+(target?" target":"");
+    const top=`<b class="d-day">${WEEK[k][0]}</b><span class="d-dt">${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}${onSite?'<span class="at-site">Sur site</span>':""}`;
+    if(free)return `<li class="${cls}" data-k="${k}"><button type="button" class="d-head"><span class="d-top">${top}<span class="d-kind">Libre</span></span></button></li>`;
+    const isOpen=!picked&&open.has(i+"-"+src)&&s.detail;
+    return `<li class="${cls}" data-src="${src}" data-k="${k}">
       <div class="d-main">
-        <div class="d-top"><b class="d-day">${WEEK[k][0]}</b><span class="d-dt">${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}${k===2?'<span class="at-site">Sur site</span>':""}<span class="d-kind">${s.kind}</span></div>
+        <div class="d-row"><div class="d-top">${top}<span class="d-kind">${s.kind}</span></div>${s.fixed?"":`<button type="button" class="swap" aria-pressed="${isPicked}" aria-label="Échanger la séance de ${WEEK[k][0].toLowerCase()}">⇄</button>`}</div>
         <button type="button" class="d-head"${s.detail?` aria-expanded="${!!isOpen}"`:" disabled"}>
           <span class="d-what">${s.what}</span>
           ${s.was?`<span class="was">✎ ${s.was}</span>`:""}
@@ -504,14 +522,29 @@ $("next").onclick=()=>{if(vw<W.length-1){vw++;renderWeek()}};
 $("to-now").onclick=()=>goWeek(home);
 const days=$("days");
 const srcOf=li=>li.dataset.src;
+function swapDays(a,b){
+  const o=[...layout(vw)];[o[a],o[b]]=[o[b],o[a]];
+  if(String(o)===String(baseLayout(vw)))delete swaps[vw];else swaps[vw]=o;
+  picked=null;commit();renderWeek();days.querySelector(`.day[data-k="${b}"] .swap`)?.focus();
+}
+$("swap-undo").addEventListener("click",()=>{if(picked)picked=null;else{delete swaps[vw];commit()}renderWeek()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&picked){picked=null;renderWeek()}});
 $("site-b").addEventListener("click",e=>{
   const d=e.target.closest("[data-site]")?.dataset.site;if(!d)return;
   const n=ttOf(vw).includes(d)?ttOf(vw).filter(x=>x!==d):[...ttOf(vw),d];
   if(n.length)tt[vw]=n;else delete tt[vw];
+  delete swaps[vw];picked=null;
   commit();renderWeek();$("site-b").querySelector(`[data-site="${d}"]`)?.focus();
 });
 days.addEventListener("click",e=>{
   const li=e.target.closest(".day");if(!li)return;
+  const k=+li.dataset.k;
+  if(picked){
+    if(li.classList.contains("target"))swapDays(picked.k,k);
+    else if(picked.k===k){picked=null;renderWeek()}
+    return;
+  }
+  if(e.target.closest(".swap")){picked={i:vw,k};renderWeek();days.querySelector(`.day[data-k="${k}"] .swap`)?.focus();return}
   if(e.target.closest("[data-undo]")){setMod(srcOf(li),null);renderWeek();return}
   const head=e.target.closest(".d-head");
   if(head&&!head.disabled){const id=vw+"-"+srcOf(li);open.has(id)?open.delete(id):open.add(id);renderWeek();days.querySelector(`.day[data-src="${srcOf(li)}"] .d-head`)?.focus()}
@@ -624,8 +657,8 @@ function GistSync({app,getLocal,onRemote,onStatus}){
 // Plus d'écran de réglage : la synchronisation continue en silence sur un appareil déjà connecté.
 const sync=GistSync({
   app:"prepa74",
-  getLocal:()=>({app:"prepa74",plan:PLAN,updatedAt,order,mods,tt}),
-  onRemote:d=>{d=migrate(d);mods=d.mods||{};tt=d.tt||tt;updatedAt=d.updatedAt||0;store();renderWeek();drawChart()},
+  getLocal:()=>({app:"prepa74",plan:PLAN,updatedAt,order,mods,tt,swaps}),
+  onRemote:d=>{d=migrate(d);mods=d.mods||{};tt=d.tt||tt;swaps=d.swaps||swaps;updatedAt=d.updatedAt||0;store();renderWeek();drawChart()},
   onStatus:()=>{}
 });
 addEventListener("online",()=>sync.run());
