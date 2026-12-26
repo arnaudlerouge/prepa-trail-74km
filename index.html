@@ -97,7 +97,6 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .site-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .site-b button{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:1.25rem;letter-spacing:.03em;cursor:pointer}
 .site-b button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--surface)}
-.site-b button:disabled{background:transparent;border-style:dashed;color:var(--muted);opacity:.6;cursor:default}
 .site-tip{font-size:.92rem;color:var(--muted);margin:0}
 .at-site{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--taper);background:var(--taper-soft);padding:1px 7px;border-radius:3px}
 .d-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;margin-bottom:6px;min-width:0}
@@ -205,7 +204,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
   </header>
   <p class="banner" id="wk-banner" hidden></p>
   <div class="site" role="group" aria-labelledby="site-l">
-    <div class="site-h"><b id="site-l">Télétravail</b><span id="site-n"></span></div>
+    <div class="site-h"><b id="site-l">Télétravail</b></div>
     <div class="site-b" id="site-b"></div>
     <p class="site-tip" id="site-tip" hidden></p>
   </div>
@@ -252,7 +251,7 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
       <div class="tday off"><b>DIM</b><span>Repos, sauf week-end choc</span></div>
     </div>
-    <p class="txt">Exemple avec télétravail lundi, mardi et jeudi. Avec d'autres jours de télétravail, les séances se décalent et le renfo se fait le jour de l'EF longue. L'EF du mercredi ne bouge pas.</p>
+    <p class="txt">Exemple avec télétravail lundi, mardi et jeudi. Avec d'autres jours de télétravail, les séances se décalent. Avec un ou deux jours seulement, le vélo passe au dimanche si besoin et une séance peut être retirée. En général, le renfo se fait le jour de l'EF longue. L'EF du mercredi ne bouge pas.</p>
     <p class="txt" style="margin-top:8px">Le fractionné varie les intensités : allure 10 km, allure semi et VMA. Les côtes ne se font qu'en semaine allégée, qui compte trois séances de course : côtes, EF et sortie longue de 1 h 30 au maximum. Week-ends chocs : 13–14 mars (50 km + EF 1 h 15) et 29–30 mai (fartlek + footing, puis Verneuil).</p>
   </div>
 
@@ -435,12 +434,23 @@ const _=null,LAY={
  post:{mon:[_,"mon","wed","tue","thu"],tue:["mon",_,"wed","tue","thu"],thu:["mon","tue","wed",_,"thu"],fri:["mon","tue","wed","thu",_]}
 };
 const kindOf=w=>w.postRace?"post":{C:"load",T:"load",A:"light",Rc:"recup",R:"race"}[w.t];
-// tt[semaine] = jours de télétravail choisis (3 au plus). Le jour restant est sur site ; choix incomplet : vendredi de préférence.
-const ttOf=i=>tt[i]||[];
-const siteOf=i=>["fri","thu","tue","mon"].find(d=>!ttOf(i).includes(d));
-const layout=i=>[...LAY[kindOf(W[i])][siteOf(i)],"sat","sun"];
-// Le renfo se fait le jour de l'EF longue, sauf si le vendredi est sur site (il reste alors avec le vélo).
-const splitRenfo=i=>["load","post"].includes(kindOf(W[i]))&&siteOf(i)!=="fri";
+// tt[semaine] = jours de télétravail choisis (1 à 4). Sans choix : jours provisoires, comme si seul le vendredi était sur site.
+const ttOf=i=>SITES.filter(d=>(tt[i]||[]).includes(d));
+// Avec 1 ou 2 jours de télétravail, toutes les séances ne rentrent pas : le vélo peut passer au dimanche, puis on retire une séance.
+const FEW={
+ load:t=>t[1]?{[t[0]]:"tue",[t[1]]:"thu",sun:"mon"}:{[t[0]]:t[0]==="fri"?"thu":"tue",sun:"mon"},
+ light:t=>!t[1]?{[t[0]]:"tue",sun:"mon"}:t[0]==="mon"&&t[1]!=="fri"?{mon:"mon",[t[1]]:"tue"}:{[t[0]]:"tue",[t[1]]:"mon"},
+ recup:t=>!t[1]||t[1]==="tue"?{[t[0]]:"mon"}:{[t[0]]:"mon",[t[1]]:"thu"},
+ race:t=>{const u=t.filter(d=>d!=="fri");return !u.length?{}:!u[1]?{[u[0]]:"tue"}:u[0]==="mon"?{mon:"mon",[u[1]]:"tue"}:{tue:"tue",thu:"mon"}},
+ post:t=>t[0]!=="mon"?FEW.load(t):!t[1]?{mon:"mon"}:{mon:"mon",[t[1]]:t[1]==="fri"?"thu":"tue"}
+};
+function layout(i){
+  const t=ttOf(i),k=kindOf(W[i]);
+  if(t.length===1||t.length===2){const f={wed:"wed",sat:"sat",...FEW[k](t)};return DAYS.map(d=>f[d]||(d==="sun"&&cells(W[i]).sun||d===rday(W[i])?d:null))}
+  return [...LAY[k][t.length===3?SITES.find(d=>!t.includes(d)):"fri"],"sat","sun"];
+}
+// Le renfo se fait le jour de l'EF longue. Il reste avec le vélo si le vendredi est sur site, sauf quand le vélo tombe le dimanche.
+const splitRenfo=i=>{const l=layout(i);return ["load","post"].includes(kindOf(W[i]))&&l.includes("thu")&&(ttOf(i).includes("fri")||l[6]==="mon")};
 function daySlot(i,src){
   const w=W[i],s=effSlot(w,i,src),[bike,renfo]=cells(w).mon.split(/ \+ (.*)/);
   if(src==="mon"){
@@ -490,12 +500,12 @@ function renderWeek(){
   const b=$("wk-banner");
   if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 28 décembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
   else b.hidden=true;
-  const tw=ttOf(i),full=tw.length===3;
-  $("site-b").innerHTML=SITES.map(d=>`<button type="button" data-site="${d}" aria-pressed="${tw.includes(d)}" aria-label="${SNAME[d]}"${full&&!tw.includes(d)?" disabled":""}>${DLBL[d].replace(".","").toUpperCase()}</button>`).join("");
-  $("site-n").textContent=full?"":tw.length+" sur 3";
-  const lay=layout(i),tips=[];
-  if(!full)tips.push("Choisis tes 3 jours. En attendant, les jours des séances sont provisoires.");
-  if(kindOf(w)==="race"&&!lay.includes("thu"))tips.push(`${cells(w).thu} retirée cette semaine pour garder le vendredi en repos avant la course.`);
+  const tw=ttOf(i),lay=layout(i),tips=[];
+  $("site-b").innerHTML=SITES.map(d=>`<button type="button" data-site="${d}" aria-pressed="${tw.includes(d)}" aria-label="${SNAME[d]}">${DLBL[d].replace(".","").toUpperCase()}</button>`).join("");
+  if(!tw.length)tips.push("Choisis tes jours. En attendant, les jours des séances sont provisoires.");
+  const out=["mon","tue","thu"].filter(x=>!lay.includes(x)&&!effSlot(w,i,x).rest).map(x=>x==="mon"?"vélo":x==="thu"?"EF "+fmtH(effSlot(w,i,x).ef):effSlot(w,i,x).what);
+  if(out.length)tips.push((kindOf(w)==="race"?"Retiré pour garder des jambes fraîches avant la course : ":"Retiré faute de jour disponible : ")+out.join(" ; ")+".");
+  if(lay[6]==="mon")tips.push("Vélo le dimanche, faute d'autre jour disponible.");
   $("site-tip").hidden=!tips.length;$("site-tip").textContent=tips.join(" ");
   $("days").innerHTML=lay.map((src,k)=>{
     const s=src?daySlot(i,src):null;
@@ -564,7 +574,6 @@ const srcOf=li=>li.dataset.src;
 $("site-b").addEventListener("click",e=>{
   const d=e.target.closest("[data-site]")?.dataset.site;if(!d)return;
   const n=ttOf(vw).includes(d)?ttOf(vw).filter(x=>x!==d):[...ttOf(vw),d];
-  if(n.length>3)return;
   if(n.length)tt[vw]=n;else delete tt[vw];
   commit();renderWeek();$("site-b").querySelector(`[data-site="${d}"]`)?.focus();
 });
