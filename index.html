@@ -90,6 +90,16 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 .d-main{display:grid;min-width:0}
 .d-head{display:grid;gap:2px;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer}
 .d-head:disabled{cursor:default}
+.site{margin-top:12px;display:grid;gap:8px}
+.site-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.site-h b{font-size:1.05rem}
+.site-h span{font-size:.9rem;color:var(--muted)}
+.site-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.site-b button{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:1.25rem;letter-spacing:.03em;cursor:pointer}
+.site-b button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--surface)}
+.site-b button:disabled{background:transparent;border-style:dashed;color:var(--muted);opacity:.6;cursor:default}
+.site-tip{font-size:.92rem;color:var(--muted);margin:0}
+.at-site{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--taper);background:var(--taper-soft);padding:1px 7px;border-radius:3px}
 .d-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;margin-bottom:6px;min-width:0}
 .d-day{font-family:var(--f-display);font-size:1.35rem;letter-spacing:.04em;line-height:1}
 .d-dt{font-family:var(--f-mono);font-size:.84rem;color:var(--muted)}
@@ -194,10 +204,14 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
     <div class="top-meta"><span class="chip" id="wk-type"></span><span id="wk-next"></span><button type="button" class="link-btn" id="to-now" hidden>Revenir à cette semaine</button></div>
   </header>
   <p class="banner" id="wk-banner" hidden></p>
+  <div class="site" role="group" aria-labelledby="site-l">
+    <div class="site-h"><b id="site-l">Télétravail</b><span id="site-n"></span></div>
+    <div class="site-b" id="site-b"></div>
+    <p class="site-tip" id="site-tip" hidden></p>
+  </div>
   <ol class="days" id="days"></ol>
-  <p class="rest-line" id="wk-rest" hidden></p>
   <p class="note-box" id="wk-note" hidden></p>
-  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Les séances sont numérotées S1, S2… dans l'ordre de la semaine. Balaye vers la gauche ou la droite pour changer de semaine.</p>
+  <p class="hint">Touche une séance pour voir son contenu, la passer en EF ou changer sa durée. Les jours se recalent quand tu changes tes jours de télétravail. Balaye vers la gauche ou la droite pour changer de semaine.</p>
 </section>
 
 <section id="v-plan" class="view" aria-label="Plan" hidden>
@@ -238,7 +252,8 @@ details ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:.9r
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
       <div class="tday off"><b>DIM</b><span>Repos, sauf week-end choc</span></div>
     </div>
-    <p class="txt">Le fractionné varie les intensités : allure 10 km, allure semi et VMA. Les côtes ne se font qu'en semaine allégée, qui compte trois séances de course : côtes, EF et sortie longue de 1 h 30 au maximum. Week-ends chocs : 13–14 mars (50 km + EF 1 h 15) et 29–30 mai (fartlek + footing, puis Verneuil).</p>
+    <p class="txt">Exemple avec télétravail lundi, mardi et jeudi. Avec d'autres jours de télétravail, les séances se décalent et le renfo se fait le jour de l'EF longue. L'EF du mercredi ne bouge pas.</p>
+    <p class="txt" style="margin-top:8px">Le fractionné varie les intensités : allure 10 km, allure semi et VMA. Les côtes ne se font qu'en semaine allégée, qui compte trois séances de course : côtes, EF et sortie longue de 1 h 30 au maximum. Week-ends chocs : 13–14 mars (50 km + EF 1 h 15) et 29–30 mai (fartlek + footing, puis Verneuil).</p>
   </div>
 
   <div class="sec"><h2>Allures</h2>
@@ -317,7 +332,7 @@ const W=[
  {t:"A",ef:60,q:"Côtes 12×500 m",r:90},
  {t:"C",ef:95,q:"3×2 000 m allure semi, r. 2'",r:210,n:"Sortie modérée : le week-end choc arrive"},
  {t:"R",race:"Verneuil 30 km",raceDay:"sun",choc:true,tue:"5×1 000 m allure 10 km, r. 1'30",wed:"EF 1 h",thu:"EF 1 h",sat:"Fartlek 1 h le matin + footing 45' l'après-midi",n:"Week-end choc : fartlek et footing samedi, Verneuil (30 km, 850 m D+) dimanche, en mode entraînement"},
- {t:"C",ef:100,q:"3×3 000 m allure semi, r. 2'30",r:240,n:"Dernière sortie longue, dernière heure à allure 74 km. Mardi à 2 jours de Verneuil : passe-le en EF si les jambes sont lourdes"},
+ {t:"C",ef:100,q:"3×3 000 m allure semi, r. 2'30",r:240,postRace:true,n:"Dernière sortie longue, dernière heure à allure 74 km. Fractionné peu après Verneuil : passe-le en EF si les jambes sont lourdes"},
  {t:"Rc",mon:"Vélo 45' souple + mobilité 20'",tue:"Repos",wed:"EF 45'",thu:"EF 1 h",sat:"Sortie 1 h 30 souple",n:"Semaine allégée : récupération du cycle avant l'affûtage"},
  {t:"T",ef:75,q:"5×1 000 m allure 10 km, r. 1'30",r:150,n:"Volume −30 %"},
  {t:"T",ef:60,q:"4×1 000 m allure 10 km, r. 1'30",r:90,n:"Volume −50 %"},
@@ -337,7 +352,8 @@ const $=id=>document.getElementById(id);
 
 // Contenu des séances, affiché en dépliant une journée et dans l'onglet Infos
 const D={
- bike:["Vélo en zone 1–2, cadence 85–95 tr/min, sans relances : récupération active après la sortie du samedi.","Renfo juste après : planche 3×45\", gainage latéral 3×30\" par côté, squats 3×15, fentes 3×10 par jambe, mollets excentriques 3×15, proprioception 3×30\".","Semaine allégée : vélo 45' et 20' de mobilité et gainage."],
+ bike:["Vélo en zone 1–2, cadence 85–95 tr/min, sans relances : ça doit rester de la récupération."],
+ renfo:["Renfo après la séance ou plus tard dans la journée : planche 3×45\", gainage latéral 3×30\" par côté, squats 3×15, fentes 3×10 par jambe, mollets excentriques 3×15, proprioception 3×30\".","Semaine allégée ou affûtage : seulement 20' de mobilité et gainage."],
  hills:["Échauffement 20' en EF + 4 gammes (montées de genoux, talons-fesses, foulées bondissantes).","Côte de 500 m à 8 % : montée à allure 10 km (≈ 2'30–3'), buste droit, petits pas.","Descente en trottinant = récupération. Retour au calme 10'.","Avec 500 m D+ sur le 74 km, les côtes servent surtout à la force et à l'économie de course."],
  intervals:["Échauffement 20' + 3 accélérations progressives.","Blocs sur terrain plat et roulant : allure semi ≈ 85–88 % FCmax, allure 10 km ≈ 88–92 % FCmax.","Récupération en trot entre les blocs (1'30 à 3'). Retour au calme 10'."],
  fartlek:["Échauffement 15' en EF.","Alterner 1' vif (allure 10 km) et 1' de trot.","Retour au calme 10'."],
@@ -345,7 +361,7 @@ const D={
  choc:["Principe : cumuler sur deux jours un gros volume pour créer une surcharge, puis récupérer quelques jours pour profiter de la surcompensation.","13–14 mars : 50 km le samedi, EF 1 h 15 le dimanche sur jambes fatiguées.","29–30 mai : fartlek 1 h le matin (10×1' vif / 1' trot) et footing 45' souple l'après-midi, puis Verneuil (30 km, 850 m D+) le dimanche.","Verneuil se court en mode entraînement : allure maîtrisée, marche dans les côtes raides, ravito et matériel du 74 km.","La semaine suivante commence souple, sans séance de qualité."],
  activation:["EF avec quelques blocs courts à allure semi, récupération 1'30 en trot.","Objectif : garder du rythme en restant frais."],
  shake:["15' très souple, puis 4 lignes droites de 80 m pour garder les jambes vives."],
- ef:["Allure 65–75 % FCmax, aisance respiratoire totale : tu peux parler.","Le mercredi, lendemain de la qualité, elle sert à récupérer.","Terrain plat ou vallonné, sans regarder la montre."],
+ ef:["Allure 65–75 % FCmax, aisance respiratoire totale : tu peux parler.","Celle du mercredi reste courte et souple.","Terrain plat ou vallonné, sans regarder la montre."],
  long:["Course continue en EF, marche seulement dans les côtes raides.","Dès 3 h : boire et manger toutes les 30–40' (≈ 60 g de glucides/h).","À partir de 4 h 30 : sac, chaussures et tenue de course. En phase spécifique, dernière heure à allure 74 km."],
  light:["Semaine allégée : sortie souple, 1 h 30 au maximum.","Course continue en EF, marche seulement dans les côtes raides."],
  recup:["Sortie très souple, marche autorisée. Écoute tes jambes."],
@@ -390,10 +406,10 @@ function slotInfo(w,src){
 // Modifications de l'utilisateur : ordre des jours (échanges) et durées (EF ou sortie longue), par semaine
 const DAYS=["mon","tue","wed","thu","fri","sat","sun"],DLBL={mon:"lun.",tue:"mar.",wed:"mer.",thu:"jeu.",fri:"ven.",sat:"sam.",sun:"dim."};
 const WEEK=[["LUN",0],["MAR",1],["MER",2],["JEU",3],["VEN",4],["SAM",5],["DIM",6]];
-const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1",plan:"prepa74-plan"};
+const K={order:"prepa74-ordre-v1",mods:"prepa74-mods-v1",at:"prepa74-maj-v1",tt:"prepa74-teletravail-v1",plan:"prepa74-plan"};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let order=load(K.order,{}),mods=load(K.mods,{}),updatedAt=+load(K.at,0);
-function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
+let order=load(K.order,{}),mods=load(K.mods,{}),tt=load(K.tt,{}),updatedAt=+load(K.at,0);
+function store(){try{localStorage.setItem(K.order,JSON.stringify(order));localStorage.setItem(K.mods,JSON.stringify(mods));localStorage.setItem(K.tt,JSON.stringify(tt));localStorage.setItem(K.at,String(updatedAt))}catch(e){}}
 // Le plan démarre désormais le 14 déc. (2 semaines de moins) : les modifications de l'ancienne numérotation sont recalées.
 const PLAN=5;
 function migrate(d){
@@ -407,10 +423,33 @@ function migrate(d){
   return {...d,plan:PLAN,order:sw(o4),mods:sw(m4)};
 }
 if(+load(K.plan,1)<PLAN){const m=migrate({plan:+load(K.plan,1),order,mods});order=m.order;mods=m.mods;store();try{localStorage.setItem(K.plan,String(PLAN))}catch(e){}}
-// Les échanges enregistrés avant l'ajout des jours de repos portaient sur 5 jours : vendredi et dimanche restent à leur place.
-const norm7=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,v.length===5?[v[0],v[1],v[2],v[3],"fri",v[4],"sun"]:v]));
-order=norm7(order);store();
-const ord=i=>order[i]||DAYS;
+// L'ordre des jours dépend désormais des jours de télétravail : les anciens échanges ne servent plus.
+order={};store();
+const SITES=["mon","tue","thu","fri"],SNAME={mon:"lundi",tue:"mardi",thu:"jeudi",fri:"vendredi"};
+// Séance de chaque jour (lundi → dimanche) selon le 2e jour sur site. Clés : mon = vélo, tue = qualité, wed = EF courte, thu = EF longue.
+const _=null,LAY={
+ load:{mon:[_,"tue","wed","thu","mon"],tue:["thu",_,"wed","tue","mon"],thu:["tue","thu","wed",_,"mon"],fri:["mon","tue","wed","thu",_]},
+ light:{mon:[_,"tue","wed","mon",_],tue:["mon",_,"wed","tue",_],thu:["mon","tue","wed",_,_],fri:["mon","tue","wed",_,_]},
+ recup:{mon:[_,"mon","wed","thu",_],tue:["mon",_,"wed","thu",_],thu:["mon",_,"wed",_,"thu"],fri:["mon",_,"wed","thu",_]},
+ race:{mon:[_,"tue","wed","mon",_],tue:["mon",_,"wed","tue",_],thu:["mon","tue","wed",_,_],fri:["mon","tue","wed","thu",_]},
+ post:{mon:[_,"mon","wed","tue","thu"],tue:["mon",_,"wed","tue","thu"],thu:["mon","tue","wed",_,"thu"],fri:["mon","tue","wed","thu",_]}
+};
+const kindOf=w=>w.postRace?"post":{C:"load",T:"load",A:"light",Rc:"recup",R:"race"}[w.t];
+// tt[semaine] = jours de télétravail choisis (3 au plus). Le jour restant est sur site ; choix incomplet : vendredi de préférence.
+const ttOf=i=>tt[i]||[];
+const siteOf=i=>["fri","thu","tue","mon"].find(d=>!ttOf(i).includes(d));
+const layout=i=>[...LAY[kindOf(W[i])][siteOf(i)],"sat","sun"];
+// Le renfo se fait le jour de l'EF longue, sauf si le vendredi est sur site (il reste alors avec le vélo).
+const splitRenfo=i=>["load","post"].includes(kindOf(W[i]))&&siteOf(i)!=="fri";
+function daySlot(i,src){
+  const w=W[i],s=effSlot(w,i,src),[bike,renfo]=cells(w).mon.split(/ \+ (.*)/);
+  if(src==="mon"){
+    if(splitRenfo(i))return s.was?{...s,was:"prévu : "+bike}:{...s,kind:"Vélo",what:bike};
+    return s.was?s:{...s,detail:[...D.bike,...D.renfo]};
+  }
+  if(src==="thu"&&splitRenfo(i))return {...s,kind:s.kind+" + renfo",what:s.what+" + "+renfo,detail:[...s.detail,...D.renfo]};
+  return s;
+}
 function effSlot(w,i,src){
   const b=slotInfo(w,src),m=mods[i]?.[src];
   if(b.fixed||m==null)return b;
@@ -424,7 +463,7 @@ function commit(){
 const today=new Date();today.setHours(0,0,0,0);
 const cur=Math.floor((today-START)/(7*DAY));
 const home=Math.min(Math.max(cur,0),W.length-1);
-let vw=home,picked=null,drag=null;
+let vw=home;
 const open=new Set();
 const phaseOf=i=>PHASES.find(p=>i+1>=p.from&&i+1<=p.to);
 
@@ -451,32 +490,29 @@ function renderWeek(){
   const b=$("wk-banner");
   if(cur<0&&i===0){const d=Math.round((START-today)/DAY);b.textContent=`Le plan commence le lundi 28 décembre, dans ${d} jour${d>1?"s":""}.`;b.hidden=false}
   else b.hidden=true;
-  const o=ord(i);
-  let num=0;
-  $("days").innerHTML=WEEK.map(([lbl,pos],k)=>{
-    const date=new Date(m.getTime()+k*DAY);
-    const src=o[pos],s=effSlot(w,i,src);
-    const moved=src!==DAYS[pos];
-    const isToday=date.getTime()===today.getTime();
-    const id=i+"-"+k,isOpen=open.has(id)&&s.detail;
-    const canMove=!s.fixed;
-    const n=s.rest?0:++num;
-    const cls=["day",s.rest?"rest":"",s.race?"race":"",picked!==null&&picked===pos?"picked":"",picked!==null&&canMove&&picked!==pos?"target":""].filter(Boolean).join(" ");
-    return `<li class="${cls}" data-p="${pos??""}" data-k="${k}">
+  const tw=ttOf(i),full=tw.length===3;
+  $("site-b").innerHTML=SITES.map(d=>`<button type="button" data-site="${d}" aria-pressed="${tw.includes(d)}" aria-label="${SNAME[d]}"${full&&!tw.includes(d)?" disabled":""}>${DLBL[d].replace(".","").toUpperCase()}</button>`).join("");
+  $("site-n").textContent=full?"":tw.length+" sur 3";
+  const lay=layout(i),tips=[];
+  if(!full)tips.push("Choisis tes 3 jours. En attendant, les jours des séances sont provisoires.");
+  if(kindOf(w)==="race"&&!lay.includes("thu"))tips.push(`${cells(w).thu} retirée cette semaine pour garder le vendredi en repos avant la course.`);
+  $("site-tip").hidden=!tips.length;$("site-tip").textContent=tips.join(" ");
+  $("days").innerHTML=lay.map((src,k)=>{
+    const s=src?daySlot(i,src):null;
+    if(!s||s.rest)return "";
+    const date=new Date(m.getTime()+k*DAY),isToday=date.getTime()===today.getTime();
+    const isOpen=open.has(i+"-"+src)&&s.detail;
+    return `<li class="day${s.race?" race":""}${isToday?" today":""}" data-src="${src}">
       <div class="d-main">
-        <div class="d-top"><b class="d-day">S${n}</b><span class="d-kind">${s.kind}</span></div>
+        <div class="d-top"><b class="d-day">${WEEK[k][0]}</b><span class="d-dt">${fmtD(date)}</span>${isToday?'<span class="today-tag">Aujourd\'hui</span>':""}${k===2?'<span class="at-site">Sur site</span>':""}<span class="d-kind">${s.kind}</span></div>
         <button type="button" class="d-head"${s.detail?` aria-expanded="${!!isOpen}"`:" disabled"}>
           <span class="d-what">${s.what}</span>
           ${s.was?`<span class="was">✎ ${s.was}</span>`:""}
-          ${moved?`<span class="from">↔ prévu ${DLBL[src]}</span>`:""}
         </button>
-        ${isOpen?`<ul class="d-more">${s.detail.map(x=>`<li>${x}</li>`).join("")}</ul>${canMove?editor(id,s):""}`:""}
+        ${isOpen?`<ul class="d-more">${s.detail.map(x=>`<li>${x}</li>`).join("")}</ul>${s.fixed?"":editor(i+"-"+src,s)}`:""}
       </div>
-      
     </li>`;
   }).join("");
-  $("days").classList.toggle("swapping",picked!==null);
-  $("wk-rest").hidden=true;
   const nb=$("wk-note");nb.hidden=!w.n;nb.textContent=w.n||"";
 }
 
@@ -495,13 +531,13 @@ function renderPlan(){
 }
 
 function renderLib(){
-  const L=[["Vélo + renfo · lundi",D.bike],["Côtes · 500 m à 8 %, en semaine allégée",D.hills],["Fractionné · allure semi et 10 km",D.intervals.concat(["Progression : 2×12' → 3×2 000 m → 6×1 000 m → 4×2 000 m → 3×3 000 m → 2×5 000 m → 3×4 000 m."])],["Fractionné · VMA",D.vma],["Week-end choc",D.choc],["Endurance fondamentale (EF) · mercredi et jeudi",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
+  const L=[["Vélo",D.bike],["Renfo · le jour de l'EF longue, ou avec le vélo",D.renfo],["Côtes · 500 m à 8 %, en semaine allégée",D.hills],["Fractionné · allure semi et 10 km",D.intervals.concat(["Progression : 2×12' → 3×2 000 m → 6×1 000 m → 4×2 000 m → 3×3 000 m → 2×5 000 m → 3×4 000 m."])],["Fractionné · VMA",D.vma],["Week-end choc",D.choc],["Endurance fondamentale (EF)",D.ef],["Sortie longue · samedi",D.long],["Jour de course",D.race]];
   $("lib").innerHTML=L.map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 }
 
 function renderCount(){
-  const n=new Set([...Object.keys(order),...Object.keys(mods)]).size;
-  $("count").textContent=n?`${n} semaine${n>1?"s":""} modifiée${n>1?"s":""} (échanges, séances passées en EF ou durées changées).`:"Aucune modification.";
+  const n=Object.keys(mods).length;
+  $("count").textContent=n?`${n} semaine${n>1?"s":""} modifiée${n>1?"s":""} (séances passées en EF ou durées changées).`:"Aucune modification.";
   $("reset").disabled=!n;
 }
 
@@ -511,12 +547,7 @@ function show(v){
   window.scrollTo(0,0);
   if(v==="plan")document.querySelector(".pw.now")?.scrollIntoView({block:"center"});
 }
-function goWeek(i){vw=Math.min(Math.max(i,0),W.length-1);picked=null;renderWeek();show("week")}
-function swap(a,b){
-  const o=[...ord(vw)];[o[a],o[b]]=[o[b],o[a]];
-  if(o.every((d,k)=>d===DAYS[k]))delete order[vw];else order[vw]=o;
-  commit();
-}
+function goWeek(i){vw=Math.min(Math.max(i,0),W.length-1);renderWeek();show("week")}
 function setMod(src,v){
   const m=mods[vw]||(mods[vw]={});
   if(v==null)delete m[src];else m[src]=v;
@@ -525,23 +556,23 @@ function setMod(src,v){
 }
 
 // Événements : semaine
-$("prev").onclick=()=>{if(vw>0){vw--;picked=null;renderWeek()}};
-$("next").onclick=()=>{if(vw<W.length-1){vw++;picked=null;renderWeek()}};
+$("prev").onclick=()=>{if(vw>0){vw--;renderWeek()}};
+$("next").onclick=()=>{if(vw<W.length-1){vw++;renderWeek()}};
 $("to-now").onclick=()=>goWeek(home);
 const days=$("days");
-const srcOf=li=>ord(vw)[+li.dataset.p];
+const srcOf=li=>li.dataset.src;
+$("site-b").addEventListener("click",e=>{
+  const d=e.target.closest("[data-site]")?.dataset.site;if(!d)return;
+  const n=ttOf(vw).includes(d)?ttOf(vw).filter(x=>x!==d):[...ttOf(vw),d];
+  if(n.length>3)return;
+  if(n.length)tt[vw]=n;else delete tt[vw];
+  commit();renderWeek();$("site-b").querySelector(`[data-site="${d}"]`)?.focus();
+});
 days.addEventListener("click",e=>{
   const li=e.target.closest(".day");if(!li)return;
-  const p=li.dataset.p===""?null:+li.dataset.p;
   if(e.target.closest("[data-undo]")){setMod(srcOf(li),null);renderWeek();return}
-  if(e.target.closest(".swap")){
-    if(picked===null)picked=p;else if(picked===p)picked=null;else{swap(picked,p);picked=null}
-    renderWeek();days.querySelector(`.day[data-k="${li.dataset.k}"] .swap`)?.focus();return;
-  }
-  if(e.target.closest(".edit"))return;
-  if(picked!==null&&li.classList.contains("target")){swap(picked,p);picked=null;renderWeek();return}
   const head=e.target.closest(".d-head");
-  if(head&&!head.disabled){const id=vw+"-"+li.dataset.k;open.has(id)?open.delete(id):open.add(id);renderWeek();days.querySelector(`.day[data-k="${li.dataset.k}"] .d-head`)?.focus()}
+  if(head&&!head.disabled){const id=vw+"-"+srcOf(li);open.has(id)?open.delete(id):open.add(id);renderWeek();days.querySelector(`.day[data-src="${srcOf(li)}"] .d-head`)?.focus()}
 });
 days.addEventListener("submit",e=>{
   e.preventDefault();
@@ -550,14 +581,6 @@ days.addEventListener("submit",e=>{
   const b=slotInfo(W[vw],src);
   setMod(src,v===(b.long??b.ef)?null:v);renderWeek();
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&picked!==null){picked=null;renderWeek()}});
-const dropTarget=e=>{const li=e.target.closest(".day");return li&&drag!==null&&li.hasAttribute("draggable")?li:null};
-days.addEventListener("dragstart",e=>{const li=e.target.closest(".day");if(!li||!li.hasAttribute("draggable")||e.target.closest(".edit"))return;drag=+li.dataset.p;picked=null;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",li.textContent);li.classList.add("dragging")});
-days.addEventListener("dragend",()=>{drag=null;days.querySelectorAll(".over,.dragging").forEach(x=>x.classList.remove("over","dragging"))});
-days.addEventListener("dragover",e=>{if(dropTarget(e)){e.preventDefault();e.dataTransfer.dropEffect="move"}});
-days.addEventListener("dragenter",e=>{dropTarget(e)?.classList.add("over")});
-days.addEventListener("dragleave",e=>{const li=e.target.closest(".day");if(li&&!li.contains(e.relatedTarget))li.classList.remove("over")});
-days.addEventListener("drop",e=>{const li=dropTarget(e);if(!li)return;e.preventDefault();const a=drag;drag=null;if(a!==+li.dataset.p)swap(a,+li.dataset.p);renderWeek()});
 // Balayage horizontal pour changer de semaine (hors champs de saisie)
 let tx=null,ty=null;
 $("v-week").addEventListener("touchstart",e=>{if(e.target.closest("input,.edit")){tx=null;return}const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
@@ -667,8 +690,8 @@ function GistSync({app,getLocal,onRemote,onStatus}){
 let lastSync=null;
 const sync=GistSync({
   app:"prepa74",
-  getLocal:()=>({app:"prepa74",plan:PLAN,updatedAt,order,mods}),
-  onRemote:d=>{d=migrate(d);order=norm7(d.order);mods=d.mods||{};updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
+  getLocal:()=>({app:"prepa74",plan:PLAN,updatedAt,order,mods,tt}),
+  onRemote:d=>{d=migrate(d);mods=d.mods||{};tt=d.tt||tt;updatedAt=d.updatedAt||0;store();renderWeek();renderPlan();drawChart();renderCount()},
   onStatus:showSync
 });
 function showSync(s){
