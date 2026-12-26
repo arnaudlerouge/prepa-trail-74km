@@ -235,10 +235,10 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 
   <div class="sec"><h2>Semaine type</h2>
     <div class="tdays">
-      <div class="tday key"><b>LUN</b><span>EF, de 1 h 15 à 1 h 45 ; repos en semaine allégée</span></div>
+      <div class="tday key"><b>LUN</b><span>EF, de 1 h 15 à 1 h 45, + renfo 30' ; repos en semaine allégée</span></div>
       <div class="tday key"><b>MAR</b><span>Fractionné ; côtes en semaine allégée</span></div>
       <div class="tday key"><b>MER</b><span>EF 1 h</span></div>
-      <div class="tday"><b>JEU</b><span>Vélo 1 h + renfo 30'</span></div>
+      <div class="tday"><b>JEU</b><span>Vélo 1 h ; + gainage en semaine allégée</span></div>
       <div class="tday off"><b>VEN</b><span>Repos</span></div>
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
       <div class="tday off"><b>DIM</b><span>Repos, sauf week-end choc</span></div>
@@ -405,8 +405,8 @@ function baseLayout(i){
   if(t.length===1||t.length===2){const f={wed:"wed",sat:"sat",...FEW[k](t)};return DAYS.map(d=>f[d]||(d==="sun"&&cells(W[i]).sun||d===rday(W[i])?d:null))}
   return [...LAY[k][t.length===3?SITES.find(d=>!t.includes(d)):t.length===4?{load:"tue",race:"fri"}[k]||"mon":"fri"],"sat","sun"];
 }
-// Le renfo se fait le jour de l'EF longue. Il reste avec le vélo si le vendredi est sur site, sauf quand le vélo tombe le dimanche.
-const splitRenfo=i=>{const l=baseLayout(i);return ["load","post"].includes(kindOf(W[i]))&&l.includes("thu")&&(ttOf(i).includes("fri")||l[6]==="mon")};
+// Le renfo se fait le jour de l'EF longue. Il ne reste avec le vélo que les semaines sans EF longue.
+const splitRenfo=i=>["load","post"].includes(kindOf(W[i]))&&baseLayout(i).includes("thu");
 function daySlot(i,src){
   const w=W[i],s=effSlot(w,i,src),[bike,renfo]=cells(w).mon.split(/ \+ (.*)/);
   if(src==="mon"){
