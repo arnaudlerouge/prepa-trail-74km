@@ -228,10 +228,10 @@ input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
 
   <div class="sec"><h2>Semaine type</h2>
     <div class="tdays">
-      <div class="tday"><b>LUN</b><span>Vélo 1 h + renfo 30'</span></div>
+      <div class="tday key"><b>LUN</b><span>EF, de 1 h 15 à 1 h 45 ; repos en semaine allégée</span></div>
       <div class="tday key"><b>MAR</b><span>Fractionné ; côtes en semaine allégée</span></div>
       <div class="tday key"><b>MER</b><span>EF 1 h</span></div>
-      <div class="tday key"><b>JEU</b><span>EF, de 1 h 15 à 1 h 45 ; repos en semaine allégée</span></div>
+      <div class="tday"><b>JEU</b><span>Vélo 1 h + renfo 30'</span></div>
       <div class="tday off"><b>VEN</b><span>Repos</span></div>
       <div class="tday key"><b>SAM</b><span>Sortie longue, jusqu'à 6 h</span></div>
       <div class="tday off"><b>DIM</b><span>Repos, sauf week-end choc</span></div>
@@ -372,12 +372,13 @@ if(+load(K.plan,1)<PLAN){const m=migrate({plan:+load(K.plan,1),order,mods});orde
 order={};store();
 const SITES=["mon","tue","thu","fri"],SNAME={mon:"lundi",tue:"mardi",thu:"jeudi",fri:"vendredi"};
 // Séance de chaque jour (lundi → dimanche) selon le 2e jour sur site. Clés : mon = vélo, tue = qualité, wed = EF courte, thu = EF longue.
+// La semaine ne commence pas par le vélo, sauf en récupération (recup, post) quand une séance serait perdue sinon.
 const _=null,LAY={
- load:{mon:[_,"tue","wed","thu","mon"],tue:["thu",_,"wed","tue","mon"],thu:["tue","thu","wed",_,"mon"],fri:["mon","tue","wed","thu",_]},
- light:{mon:[_,"tue","wed","mon",_],tue:["mon",_,"wed","tue",_],thu:["mon","tue","wed",_,_],fri:["mon","tue","wed",_,_]},
- recup:{mon:[_,"mon","wed","thu",_],tue:["mon",_,"wed","thu",_],thu:["mon",_,"wed",_,"thu"],fri:["mon",_,"wed","thu",_]},
- race:{mon:[_,"tue","wed","mon",_],tue:["mon",_,"wed","tue",_],thu:["mon","tue","wed",_,_],fri:["mon","tue","wed","thu",_]},
- post:{mon:[_,"mon","wed","tue","thu"],tue:["mon",_,"wed","tue","thu"],thu:["mon","tue","wed",_,"thu"],fri:["mon","tue","wed","thu",_]}
+ load:{mon:[_,"tue","wed","thu","mon"],tue:["thu",_,"wed","tue","mon"],thu:["tue","thu","wed",_,"mon"],fri:["thu","tue","wed","mon",_]},
+ light:{mon:[_,"tue","wed","mon",_],tue:[_,_,"wed","tue","mon"],thu:[_,"tue","wed",_,"mon"],fri:[_,"tue","wed","mon",_]},
+ recup:{mon:[_,_,"wed","mon","thu"],tue:[_,_,"wed","mon","thu"],thu:["mon",_,"wed",_,"thu"],fri:["mon",_,"wed","thu",_]},
+ race:{mon:[_,"tue","wed","mon",_],tue:["tue",_,"wed","mon",_],thu:["tue","mon","wed",_,_],fri:["thu","tue","wed","mon",_]},
+ post:{mon:[_,"tue","wed","thu","mon"],tue:["mon",_,"wed","tue","thu"],thu:["mon","tue","wed",_,"thu"],fri:["mon","tue","wed","thu",_]}
 };
 const kindOf=w=>w.postRace?"post":{C:"load",T:"load",A:"light",Rc:"recup",R:"race"}[w.t];
 // tt[semaine] = jours de télétravail choisis (1 à 4). Sans choix : jours provisoires, comme si seul le vendredi était sur site.
@@ -385,15 +386,15 @@ const ttOf=i=>SITES.filter(d=>(tt[i]||[]).includes(d));
 // Avec 1 ou 2 jours de télétravail, toutes les séances ne rentrent pas : le vélo peut passer au dimanche, puis on retire une séance.
 const FEW={
  load:t=>t[1]?{[t[0]]:"tue",[t[1]]:"thu",sun:"mon"}:{[t[0]]:t[0]==="fri"?"thu":"tue",sun:"mon"},
- light:t=>!t[1]?{[t[0]]:"tue",sun:"mon"}:t[0]==="mon"&&t[1]!=="fri"?{mon:"mon",[t[1]]:"tue"}:{[t[0]]:"tue",[t[1]]:"mon"},
+ light:t=>!t[1]?{[t[0]]:"tue",sun:"mon"}:{[t[0]]:"tue",[t[1]]:"mon"},
  recup:t=>!t[1]||t[1]==="tue"?{[t[0]]:"mon"}:{[t[0]]:"mon",[t[1]]:"thu"},
- race:t=>{const u=t.filter(d=>d!=="fri");return !u.length?{}:!u[1]?{[u[0]]:"tue"}:u[0]==="mon"?{mon:"mon",[u[1]]:"tue"}:{tue:"tue",thu:"mon"}},
+ race:t=>{const u=t.filter(d=>d!=="fri");return !u.length?{}:!u[1]?{[u[0]]:"tue"}:{[u[0]]:"tue",[u[1]]:"mon"}},
  post:t=>t[0]!=="mon"?FEW.load(t):!t[1]?{mon:"mon"}:{mon:"mon",[t[1]]:t[1]==="fri"?"thu":"tue"}
 };
 function layout(i){
   const t=ttOf(i),k=kindOf(W[i]);
   if(t.length===1||t.length===2){const f={wed:"wed",sat:"sat",...FEW[k](t)};return DAYS.map(d=>f[d]||(d==="sun"&&cells(W[i]).sun||d===rday(W[i])?d:null))}
-  return [...LAY[k][t.length===3?SITES.find(d=>!t.includes(d)):"fri"],"sat","sun"];
+  return [...LAY[k][t.length===3?SITES.find(d=>!t.includes(d)):t.length===4&&k!=="race"?"mon":"fri"],"sat","sun"];
 }
 // Le renfo se fait le jour de l'EF longue. Il reste avec le vélo si le vendredi est sur site, sauf quand le vélo tombe le dimanche.
 const splitRenfo=i=>{const l=layout(i);return ["load","post"].includes(kindOf(W[i]))&&l.includes("thu")&&(ttOf(i).includes("fri")||l[6]==="mon")};
